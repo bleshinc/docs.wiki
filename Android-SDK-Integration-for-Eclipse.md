@@ -3,6 +3,9 @@
 [Android SDK 2.0.0 Download Link](https://www.dropbox.com/s/4uhcf2knps4z6qu/BleshSDKLib_P20.zip?dl=1)
 
 ### Manifest Definitions
+
+When using Eclipse, you should modify your application's AndroidManifest.xml file and add the following definitions for Blesh SDK. 
+
 ```
  <!-- Blesh SDK manifest definitons -->
  <!-- between application tags -->
