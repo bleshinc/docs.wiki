@@ -21,8 +21,8 @@ Integration process involves importing Blesh SDK library project into your appli
 * [Android Studio](https://github.com/bleshcom/sdk/wiki/Android-SDK-Integration-for-Android-Studio)
 * [Eclipse](https://github.com/bleshcom/sdk/wiki/Android-SDK-Integration-for-Eclipse)
 
-## Using Blesh iBeacons with your application
-
-
-
 ## FAQ
+
+Refer to our [related section](https://github.com/bleshcom/sdk/wiki/Blesh-SDK-FAQ) for frequently asked questions.
+
+Feel free to provide feedback about this documentation and for more information please contact us at support@blesh.com
