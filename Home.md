@@ -6,7 +6,6 @@ This documentation is targeted for developers who are already in our development
 ### Index
 * [Blesh SDK at a glance](#blesh-sdk-at-a-glance)
 * [Integrating Blesh SDK into your application](#integrating-blesh-sdk-into-your-application)
-* [Using Blesh iBeacons with your application](#using-blesh-ibeacons-with-your-application)
 * [FAQ](#faq)
 
 ## Blesh SDK at a glance
