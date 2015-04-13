@@ -80,4 +80,4 @@ If you are using Proguard, add the following parameters to your Proguard config 
 
 ## Eclipse
 
-We recommend you to use Android Studio if you are starting a new project. Dependency control is significantly more convenient when using Android Studio with gradle build system. See our [Eclipse guide](https://github.com/bleshcom/kutu/wiki/Android-SDK-Integration-for-Eclipse) if you want to integrate Blesh SDK into an existing Eclipse application.
+We recommend you to use Android Studio if you are starting a new project. Dependency control is significantly more convenient when using Android Studio with gradle build system. See our [Eclipse guide](https://github.com/bleshcom/sdk/wiki/Android-SDK-Integration-for-Eclipse) if you want to integrate Blesh SDK into an existing Eclipse application.
