@@ -60,7 +60,11 @@ When using Eclipse, you should modify your application's AndroidManifest.xml fil
   <!-- between application tags -->
 ```
 
-
+### Project target
+```
+# project.properties
+target=android-22
+```
 
 ### Manifest Permisions
 
