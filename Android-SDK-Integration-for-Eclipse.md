@@ -1,6 +1,6 @@
 ## Eclipse
 
-[Android SDK 2.0.0 Download Link](https://www.dropbox.com/s/4uhcf2knps4z6qu/BleshSDKLib_P20.zip?dl=1)
+[Download Android SDK 2.0.1 for Eclipse](https://www.dropbox.com/s/kueku83k424f56y/BleshSDKLib_P201.zip?dl=0)
 
 ### Manifest Definitions
 
