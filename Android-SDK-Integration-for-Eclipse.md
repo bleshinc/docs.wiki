@@ -7,6 +7,11 @@
 When using Eclipse, you should modify your application's AndroidManifest.xml file and add the following definitions for Blesh SDK. 
 
 ```
+<!-- Tested against target SDK version -->
+<uses-sdk
+        android:minSdkVersion="18"
+        android:targetSdkVersion="22" />
+
  <!-- Blesh SDK manifest definitons -->
  <!-- between application tags -->
 
