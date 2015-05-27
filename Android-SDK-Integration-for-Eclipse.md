@@ -43,7 +43,6 @@ When using Eclipse, you should modify your application's AndroidManifest.xml fil
       android:name="com.blesh.sdk.ibeacon.service.IBeaconService"
       android:enabled="true"
       android:exported="true"
-      android:isolatedProcess="false"
       android:label="iBeacon" >
   </service>
 
