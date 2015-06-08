@@ -12,6 +12,16 @@ dependencies {
 }
 ```
 
+If you encounter [this](https://github.com/square/okhttp/issues/1346) issue add the following option in build.gradle of your application module;
+
+```
+android {
+    lintOptions {
+        abortOnError false
+    }
+}
+```
+
 ### Start
 
 You can initialize Blesh anywhere you want within your application context.
