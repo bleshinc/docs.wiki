@@ -34,7 +34,7 @@ dependencies {
 
 ```
 
-_* Do not forget to add BSDK202.aar in your libs folder_
+_*Hint: Do not forget to copy BSDK-version-.aar file to your libs folder._
 
 If you encounter [this](https://github.com/square/okhttp/issues/1346) issue add the following option in build.gradle of your application module;
 
@@ -48,9 +48,9 @@ android {
 
 ### Start
 
-You can initialize Blesh anywhere you want within your application context.
+We recommend implementing the following function and using it with your provided credentials.
 
-* Keep in mind that optionalKey is optional while integrationId is NOT, both fields accept only String objects.
+* Keep in mind that optionalKey is optional while integrationId is not, both fields accept only String objects.
 * Please also make sure your registered bundle/package name is correct. (ie:com.my.application)
 * integrationId - some unique id in case you'd prefer to customize your content for your users
 
@@ -58,7 +58,10 @@ You can initialize Blesh anywhere you want within your application context.
 public void startBlesh(String apiUser, String apiKey, String integrationId) {
         startService(new BleshIntent.Builder(apiUser, apiKey, integrationId).optionalKey("M").getIntent(this));
 }
+
 ```
+
+_Now you can call this function from anywhere within your application context, please note that some parameters are optional._
 
 ### Receiving Local Notifications
 
