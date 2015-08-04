@@ -2,15 +2,39 @@
 
 [ ![Download](https://api.bintray.com/packages/blesh/maven/blesh-android-sdk/images/download.svg) ](https://bintray.com/blesh/maven/blesh-android-sdk/_latestVersion)
 
-Import Blesh Android SDK from JCenter
+#### Importing Blesh Android SDK from JCenter
 
-build.gradle of your application
+Add dependency shown below in the build.gradle of your application module;
 
 ```
 dependencies {
-     compile 'com.blesh.sdk:BSDK:2.0.0'
+     compile 'com.blesh.sdk:BSDK:2.0.2'
 }
 ```
+
+#### Manually importing the .aar file
+
+Modify build.gradle of your application as shown below;
+
+```
+repositories {
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+dependencies {
+    compile fileTree(dir: 'libs')
+    compile 'com.android.support:appcompat-v7:22.2.1'
+    compile 'com.google.code.gson:gson:2.3.1'
+    compile 'com.squareup.okhttp:okhttp:2.4.0'
+    compile 'com.nostra13.universalimageloader:universal-image-loader:1.9.4'
+    compile 'com.blesh.sdk:BSDK202@aar'
+}
+
+```
+
+_* Do not forget to add BSDK202.aar in your libs folder_
 
 If you encounter [this](https://github.com/square/okhttp/issues/1346) issue add the following option in build.gradle of your application module;
 
@@ -28,16 +52,11 @@ You can initialize Blesh anywhere you want within your application context.
 
 * Keep in mind that optionalKey is optional while integrationId is NOT, both fields accept only String objects.
 * Please also make sure your registered bundle/package name is correct. (ie:com.my.application)
+* integrationId - some unique id in case you'd prefer to customize your content for your users
 
 ```
-public void startBlesh(String exampleUserId) {
-    Intent blesh = new Intent(this, Blesh.class);
-    blesh.putExtra("APIUser", "your_api_user");
-    blesh.putExtra("APIKey", "your_api_key");
-    blesh.putExtra("integrationType", "M");
-    blesh.putExtra("integrationId", exampleUserId);
-    blesh.putExtra("optionalKey", "some_optional_key");
-    startService(blesh);
+public void startBlesh(String apiUser, String apiKey, String integrationId) {
+        startService(new BleshIntent.Builder(apiUser, apiKey, integrationId).optionalKey("M").getIntent(this));
 }
 ```
 
@@ -74,6 +93,7 @@ If you are using Proguard, add the following parameters to your Proguard config 
 ```
 ##----Blesh----##
 -keep class com.blesh.sdk.** { *; }
+-keepattribute InnerClasses
 ##----OkHttp----##
 -dontwarn rx.**
 -dontwarn okio.**
@@ -86,7 +106,6 @@ If you are using Proguard, add the following parameters to your Proguard config 
 -keep class sun.misc.Unsafe { *; }
 -keep class com.google.gson.examples.android.model.** { *; }
 ```
-
 
 ## Eclipse
 
