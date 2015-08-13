@@ -6,7 +6,7 @@ Add dependency shown below in the build.gradle of your application module;
 
 ```
 dependencies {
-     compile 'com.blesh.sdk:BSDK:2.0.2'
+     compile 'com.blesh.sdk:BSDK:2.0.3'
 }
 ```
 
