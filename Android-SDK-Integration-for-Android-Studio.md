@@ -1,7 +1,5 @@
 ## Android Studio
 
-[ ![Download](https://api.bintray.com/packages/blesh/maven/blesh-android-sdk/images/download.svg) ](https://bintray.com/blesh/maven/blesh-android-sdk/_latestVersion)
-
 #### Importing Blesh Android SDK from JCenter
 
 Add dependency shown below in the build.gradle of your application module;
@@ -29,7 +27,8 @@ dependencies {
     compile 'com.google.code.gson:gson:2.3.1'
     compile 'com.squareup.okhttp:okhttp:2.4.0'
     compile 'com.nostra13.universalimageloader:universal-image-loader:1.9.4'
-    compile 'com.blesh.sdk:BSDK202@aar'
+    compile 'com.google.android.gms:play-services-location:7.5.0'
+    compile 'com.blesh.sdk:BSDK203@aar'
 }
 
 ```
