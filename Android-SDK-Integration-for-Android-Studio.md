@@ -107,6 +107,8 @@ If you are using Proguard, add the following parameters to your Proguard config 
 -keepattributes *Annotation*
 -keep class sun.misc.Unsafe { *; }
 -keep class com.google.gson.examples.android.model.** { *; }
+##----universal-image-loader----##
+-keep class com.nostra13.universalimageloader.** { *; }
 ```
 
 ## Eclipse
