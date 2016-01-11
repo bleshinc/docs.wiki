@@ -1,3 +1,6 @@
+### Important Notice:
+### SDK version and dependency versions below may not reflect recent changes we have implemented for Android 6.0 Runtime Permissions. Please contact us for any inconvenience you are experiencing during SDK integration.
+
 ## Android Studio
 
 #### Importing Blesh Android SDK from JCenter
