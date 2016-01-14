@@ -1,22 +1,20 @@
 ### Important Notice:
-### SDK version and dependency versions below may not reflect recent changes we have implemented for Android 6.0 Runtime Permissions. Please contact us for any inconvenience you are experiencing during SDK integration.
+### SDK version and dependency versions below may and will change over time as we release new versions pretty frequently. Please contact us for any inconvenience you are experiencing during SDK integration. Refer to our [changelog](link) for a summary of differences between our releases.
 
 ## Android Studio
 
 #### Importing Blesh Android SDK from JCenter
 
-Add dependency shown below in the build.gradle of your application module;
-
-```
-dependencies {
-     compile 'com.blesh.sdk:BSDK:2.0.3'
-}
-```
+For a short duration, we won't be supporting JCenter imports. Please continue with the manual import guide below.
+To do so, you must make sure all the dependencies are added in your build.gradle file, along with the required permissions in your AndroidManifest.xml file of your application module.
 
 #### Manually importing the .aar file
 
+[ ![Download](https://api.bintray.com/packages/blesh/maven/blesh-android-sdk/images/download.svg) ](https://bintray.com/artifact/download/blesh/maven/com/blesh/sdk/BSDK/2.6.2/BSDK-2.6.2.aar)
+
 Modify build.gradle of your application as shown below;
 
+_*Hint: Do not forget to copy BSDK-version-.aar file to your libs folder._
 ```
 repositories {
     flatDir {
@@ -25,18 +23,18 @@ repositories {
 }
 
 dependencies {
-    compile fileTree(dir: 'libs')
-    compile 'com.android.support:appcompat-v7:22.2.1'
-    compile 'com.google.code.gson:gson:2.3.1'
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    testCompile 'junit:junit:4.12'
+    compile 'com.android.support:appcompat-v7:23.1.1'
+
+    //    Do not forget to add BSDK-2.6.2.aar in your libs folder
+    compile 'com.blesh.sdk:BSDK-2.6.2@aar'
+    compile 'com.google.code.gson:gson:2.4'
     compile 'com.squareup.okhttp:okhttp:2.4.0'
     compile 'com.nostra13.universalimageloader:universal-image-loader:1.9.4'
-    compile 'com.google.android.gms:play-services-location:7.5.0'
-    compile 'com.blesh.sdk:BSDK203@aar'
+    compile 'com.google.android.gms:play-services-ads:8.4.0'
 }
-
 ```
-
-_*Hint: Do not forget to copy BSDK-version-.aar file to your libs folder._
 
 If you encounter [this](https://github.com/square/okhttp/issues/1346) issue add the following option in build.gradle of your application module;
 
@@ -47,6 +45,26 @@ android {
     }
 }
 ```
+
+### Required Permissions as of Android 6.0
+
+The manifest definitions below, will be automatically merged with your application module's manifest, once you import BSDK into project as shown above. However, one of the dangerous permissions that Blesh service is using to operate properly, ACCESS_COARSE_LOCATION that is, requires you to request for the permission at runtime from your users.
+
+````
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.BLUETOOTH" />
+<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<!--dangerous permissions - runtime access-->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+<uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
+````
+
+If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](link) page or see [example application](link). 
+Setting **android:required="false"** for the bluetooth_le feature, ensures your application will be installed on older devices, even if they don't support bluetooth_le which is required for Blesh service. In this case, Blesh service won't be available to those users, yet the rest of your application should continue working as usual.
 
 ### Start
 
@@ -65,28 +83,34 @@ public void startBlesh(String apiUser, String apiKey, String integrationId) {
 
 _Now you can call this function from anywhere within your application context, please note that some parameters are optional._
 
-### Receiving Local Notifications
+### Receiving Local Broadcasts
+We will be using local broadcasts as of SDK version 2.6+ to inform your application for the user interactions, once they receive a template via an assigned beacon and interract with it.
 
+Add the broadcast receiver below into an Activity you'd want to receive the broadcasts from Blesh template results.
 ```
-// Define a callback reference to be used by the Blesh service
-// in order to push the user's action results to your application
-BleshTemplateResult result = new BleshTemplateResult() {
+private BroadcastReceiver bleshTemplateResultReceiver = new BroadcastReceiver() {
     @Override
-    public void bleshTemplateResultCallback(String actionType,
-                                            String actionValue) {
-        if (actionType != null && actionValue != null) {
-            Log.i(TAG, "I received type:" + actionType + " value:"
-                    + actionValue);
-            // Check for the action type and value you want to use
-            // You may wish to load a web page here using the action value
-        } else {
-            Log.w(TAG, "bleshTemplateResultCallback() result is empty!");
+    public void onReceive(Context context, Intent intent) {
+        if(intent.getAction().equals(BleshConstant.BLESH_TEMPLATE_RESULT_ACTION)) {
+            Log.w(TAG, "received action type:" + intent.getStringExtra(BleshConstant.BLESH_ACTION_TYPE));
+            Log.w(TAG, "received action value:" + intent.getStringExtra(BleshConstant.BLESH_ACTION_VALUE));
         }
     }
 };
+```
+Don't forget to register and unregister the receiver in your Activity's ```onResume``` and ```onPause``` methods.
+```
+@Override
+public void onPause() {
+    LocalBroadcastManager.getInstance(this).unregisterReceiver(bleshTemplateResultReceiver);
+    super.onPause();
+}
 
-// Register your callback function, named as "result" for this example
-BleshInstance.sharedInstance().setTemplateResult(result);
+@Override
+protected void onResume() {
+    LocalBroadcastManager.getInstance(this).registerReceiver(bleshTemplateResultReceiver, new IntentFilter(BleshConstant.BLESH_TEMPLATE_RESULT_ACTION));
+    super.onResume();
+}
 ```
        
 
@@ -113,7 +137,3 @@ If you are using Proguard, add the following parameters to your Proguard config 
 ##----universal-image-loader----##
 -keep class com.nostra13.universalimageloader.** { *; }
 ```
-
-## Eclipse
-
-We recommend you to use Android Studio if you are starting a new project. Dependency control is significantly more convenient when using Android Studio with gradle build system. See our [Eclipse guide](https://github.com/bleshcom/sdk/wiki/Android-SDK-Integration-for-Eclipse) if you want to integrate Blesh SDK into an existing Eclipse application.
