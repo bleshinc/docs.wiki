@@ -44,7 +44,6 @@ android {
 The manifest definitions and permissions we are using, will be automatically merged with your application module's manifest, once you import BSDK into project as shown above. However, one of the dangerous permissions that Blesh service is using to operate properly, ACCESS_COARSE_LOCATION that is, requires you to request for the permission at runtime from your users.
 
 If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](https://github.com/bleshinc/docs/wiki/Blesh-Android-6.0-Permissions-Guide) page and see [example application](https://github.com/bleshinc/docs/tree/master/BleshExampleProject). 
-Setting **android:required="false"** for the bluetooth_le feature, ensures your application will be installed on older devices, even if they don't support bluetooth_le which is required for Blesh service. In this case, Blesh service won't be available to those users, yet the rest of your application should continue working as usual.
 
 ### Start
 
