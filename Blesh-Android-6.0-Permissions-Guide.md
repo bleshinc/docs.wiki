@@ -13,7 +13,7 @@ For the hardware we tested so far, Bluetooth scan simply returns an empty list u
 #### What about other permissions?
 
 Normal permissions will continue to work as before, they will be granted automatically once users install your app.
-WRITE_EXTERNAL_STORAGE is required for an exceptional case, when you want to show your users a template with a button to take a screenshot. We will request this permission only when the user presses that button, so you don't have to worry about. You don't have to worry about the permission at all unless you want to use that optional "take screenshot" feature in your templates.
+WRITE_EXTERNAL_STORAGE is required for an exceptional case, when you want to show your users a template with a button to take a screenshot. We will request this permission only when the user presses that button, so you don't have to worry about that. You don't have to worry about the permission at all unless you want to use that optional "take screenshot" feature in your templates.
 
 Below is the full list of manifest definitions for permissions required by Blesh service;
 
