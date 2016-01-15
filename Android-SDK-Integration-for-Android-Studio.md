@@ -1,5 +1,5 @@
 ### Important Notice:
-### SDK version and dependency versions below may and will change over time as we release new versions pretty frequently. Please contact us for any inconvenience you are experiencing during SDK integration. Refer to our [changelog](link) for a summary of differences between our releases.
+### SDK version and dependency versions below may and will change over time as we release new versions pretty frequently. Please contact us for any inconvenience you are experiencing during SDK integration. Refer to our [changelog](https://github.com/bleshinc/docs/wiki/Blesh-Android-SDK-changelog) for a summary of differences between our releases.
 
 ## Android Studio
 
@@ -12,23 +12,16 @@ To do so, you must make sure all the dependencies are added in your build.gradle
 
 [ ![Download](https://api.bintray.com/packages/blesh/maven/blesh-android-sdk/images/download.svg) ](https://bintray.com/artifact/download/blesh/maven/com/blesh/sdk/BSDK/2.6.2/BSDK-2.6.2.aar)
 
+In Android Studio, go to **File->New->New Module** then select **Import .JAR/.AAR Package.** Choose BSDK-version-.aar you downloaded in the previous step. This should create a new library module, with nothing in it but the Blesh SDK only. Then you can simply import this module and add necessary dependencies in your application module's build.gradle.
+
 Modify build.gradle of your application as shown below;
 
-_*Hint: Do not forget to copy BSDK-version-.aar file to your libs folder._
 ```
-repositories {
-    flatDir {
-        dirs 'libs'
-    }
-}
-
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
     testCompile 'junit:junit:4.12'
+    compile project(':BSDK-release')
     compile 'com.android.support:appcompat-v7:23.1.1'
-
-    //    Do not forget to add BSDK-2.6.2.aar in your libs folder
-    compile 'com.blesh.sdk:BSDK-2.6.2@aar'
     compile 'com.google.code.gson:gson:2.4'
     compile 'com.squareup.okhttp:okhttp:2.4.0'
     compile 'com.nostra13.universalimageloader:universal-image-loader:1.9.4'
@@ -63,7 +56,7 @@ The manifest definitions below, will be automatically merged with your applicati
 <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
 ````
 
-If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](link) page or see [example application](link). 
+If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](https://github.com/bleshinc/docs/wiki/Blesh-Android-6.0-Permissions-Guide) page or see [example application](https://github.com/bleshinc/docs/tree/master/BleshExampleProject). 
 Setting **android:required="false"** for the bluetooth_le feature, ensures your application will be installed on older devices, even if they don't support bluetooth_le which is required for Blesh service. In this case, Blesh service won't be available to those users, yet the rest of your application should continue working as usual.
 
 ### Start
