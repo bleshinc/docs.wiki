@@ -1,5 +1,5 @@
 ### Important Notice:
-### SDK version and dependency versions below may and will change over time as we release new versions pretty frequently. Please contact us for any inconvenience you are experiencing during SDK integration. Refer to our [changelog](https://github.com/bleshinc/docs/wiki/Blesh-Android-SDK-changelog) for a summary of differences between our releases.
+### SDK version and dependency versions below may and will change over time as we release new versions pretty frequently. Please contact us for any inconvenience you are experiencing during SDK integration.
 
 ## Android Studio
 
