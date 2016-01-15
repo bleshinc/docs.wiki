@@ -41,22 +41,9 @@ android {
 
 ### Required Permissions as of Android 6.0
 
-The manifest definitions below, will be automatically merged with your application module's manifest, once you import BSDK into project as shown above. However, one of the dangerous permissions that Blesh service is using to operate properly, ACCESS_COARSE_LOCATION that is, requires you to request for the permission at runtime from your users.
+The manifest definitions and permissions we are using, will be automatically merged with your application module's manifest, once you import BSDK into project as shown above. However, one of the dangerous permissions that Blesh service is using to operate properly, ACCESS_COARSE_LOCATION that is, requires you to request for the permission at runtime from your users.
 
-````
-<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.BLUETOOTH" />
-<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
-<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-<!--dangerous permissions - runtime access-->
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-
-<uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
-````
-
-If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](https://github.com/bleshinc/docs/wiki/Blesh-Android-6.0-Permissions-Guide) page or see [example application](https://github.com/bleshinc/docs/tree/master/BleshExampleProject). 
+If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](https://github.com/bleshinc/docs/wiki/Blesh-Android-6.0-Permissions-Guide) page and see [example application](https://github.com/bleshinc/docs/tree/master/BleshExampleProject). 
 Setting **android:required="false"** for the bluetooth_le feature, ensures your application will be installed on older devices, even if they don't support bluetooth_le which is required for Blesh service. In this case, Blesh service won't be available to those users, yet the rest of your application should continue working as usual.
 
 ### Start
