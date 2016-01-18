@@ -29,7 +29,7 @@ dependencies {
 }
 ```
 
-If you encounter [this](https://github.com/square/okhttp/issues/1346) issue add the following option in build.gradle of your application module;
+If you encounter ["okio-1.0.0.jar: Invalid package reference in library; not included in Android: java.nio.file. Referenced from okio.Okio"](https://github.com/square/okhttp/issues/1346) issue add the following option in build.gradle of your application module;
 
 ```
 android {
