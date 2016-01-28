@@ -99,7 +99,7 @@ Once the user receives the push notification and opens it; BleshSDK informs your
 That’s all. Now you can assign a campaign using Blesh CMS Platform – My Campaigns section.
 
 Info.plist changes
-
+```
 <key>NSAppTransportSecurity</key>
 <dict>
 	<key>NSAllowsArbitraryLoads</key>
@@ -107,7 +107,7 @@ Info.plist changes
 </dict>
 <key>NSLocationAlwaysUsageDescription</key>
 <string>Bu izin, uygulamanın en iyi şekilde çalışması için gerekmektedir.</string>
-
+```
 ![](http://blesh.com/img/bleshinfoplist.png)
 
 If you have an iBeacon, you can also experience the iBeacon campaign from your application. In order to do that, don’t forget to mount your iBeacon with corresponding UUID, Major and Minor values to the Blesh CMS Platform.
