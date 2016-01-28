@@ -1,6 +1,6 @@
 ## Implementation Guide
 
-[Download Blesh iOS SDK](https://www.dropbox.com/s/t3uo36p23fi1z3f/BleshSDKv2_0_0_2.zip?dl=0)
+[Download Blesh iOS SDK](https://www.dropbox.com/s/vbw710xhtq7iabr/BleshSDK2.5.2.2.zip?dl=0)
 
 ### Importing Blesh SDK Framework in your Xcode project
 
@@ -97,6 +97,18 @@ Once the user receives the push notification and opens it; BleshSDK informs your
 ```
 
 That’s all. Now you can assign a campaign using Blesh CMS Platform – My Campaigns section.
+
+Info.plist changes
+
+<key>NSAppTransportSecurity</key>
+<dict>
+	<key>NSAllowsArbitraryLoads</key>
+	<true/>
+</dict>
+<key>NSLocationAlwaysUsageDescription</key>
+<string>Bu izin, uygulamanın en iyi şekilde çalışması için gerekmektedir.</string>
+
+![](http://blesh.com/img/bleshinfoplist.png)
 
 If you have an iBeacon, you can also experience the iBeacon campaign from your application. In order to do that, don’t forget to mount your iBeacon with corresponding UUID, Major and Minor values to the Blesh CMS Platform.
 
