@@ -10,7 +10,7 @@ To do so, you must make sure all the dependencies are added in your build.gradle
 
 #### Manually importing the .aar file
 
-[ ![Download](https://api.bintray.com/packages/blesh/maven/blesh-android-sdk/images/download.svg) ](https://bintray.com/artifact/download/blesh/maven/com/blesh/sdk/BSDK/2.6.2/BSDK-2.6.2.aar)
+[ ![Download](https://api.bintray.com/packages/blesh/maven/blesh-android-sdk/images/download.svg) ](https://bintray.com/blesh/maven/blesh-android-sdk/_latestVersion)
 
 In Android Studio, go to **File->New->New Module** then select **Import .JAR/.AAR Package.** Choose BSDK-version-.aar you downloaded in the previous step. This should create a new library module, with nothing in it but the Blesh SDK only. Then you can simply import this module and add necessary dependencies in your application module's build.gradle.
 
