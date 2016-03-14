@@ -19,7 +19,6 @@ Modify build.gradle of your application as shown below;
 ```
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
-    testCompile 'junit:junit:4.12'
     compile project(':BSDK-release')
     compile 'com.android.support:appcompat-v7:23.1.1'
     compile 'com.google.code.gson:gson:2.4'
@@ -28,6 +27,8 @@ dependencies {
     compile 'com.google.android.gms:play-services-ads:8.4.0'
 }
 ```
+
+**Hint: All of the above dependencies must be present in your application module's build.gradle file. Missing dependencies may not prevent your project from being compiled but they will cause runtime exceptions.**
 
 If you encounter ["okio-1.0.0.jar: Invalid package reference in library; not included in Android: java.nio.file. Referenced from okio.Okio"](https://github.com/square/okhttp/issues/1346) issue add the following option in build.gradle of your application module;
 
