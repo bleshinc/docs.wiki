@@ -8,6 +8,8 @@
 For a short duration, we won't be supporting JCenter imports. Please continue with the manual import guide below.
 To do so, you must make sure all the dependencies are added in your build.gradle file, along with the required permissions in your AndroidManifest.xml file of your application module.
 
+[ ![Download](https://api.bintray.com/packages/bleshinc/Android-SDK/blesh-android-sdk-2.6.4/images/download.svg) ](https://bintray.com/bleshinc/Android-SDK/blesh-android-sdk-2.6.4/_latestVersion)
+
 #### Manually importing the .aar file
 
 In Android Studio, go to **File->New->New Module** then select **Import .JAR/.AAR Package.** Choose BSDK-version-.aar you downloaded in the previous step. This should create a new library module, with nothing in it but the Blesh SDK only. Then you can simply import this module and add necessary dependencies in your application module's build.gradle.
