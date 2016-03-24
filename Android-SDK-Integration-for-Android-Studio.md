@@ -8,7 +8,7 @@
 For a short duration, we won't be supporting JCenter imports. Please continue with the manual import guide below.
 To do so, you must make sure all the dependencies are added in your build.gradle file, along with the required permissions in your AndroidManifest.xml file of your application module.
 
-[ ![Download](https://api.bintray.com/packages/tekinalper/blesh/sdk/images/download.svg) ](https://bintray.com/tekinalper/blesh/sdk/_latestVersion)
+[ ![Download](https://api.bintray.com/packages/bleshinc/blesh/sdk/images/download.svg) ](https://bintray.com/bleshinc/blesh/sdk/_latestVersion)
 
 #### Manually importing the .aar file
 
