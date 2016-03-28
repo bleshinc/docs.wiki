@@ -116,4 +116,18 @@ If you are using Proguard, add the following parameters to your Proguard config 
 -keep class com.google.gson.examples.android.model.** { *; }
 ##----universal-image-loader----##
 -keep class com.nostra13.universalimageloader.** { *; }
+##----google-play-services----##
+-keep class * extends java.util.ListResourceBundle {
+    protected Object[][] getContents();
+}
+-keep public class com.google.android.gms.common.internal.safeparcel.SafeParcelable {
+    public static final *** NULL;
+}
+-keepnames @com.google.android.gms.common.annotation.KeepName class *
+-keepclassmembernames class * {
+    @com.google.android.gms.common.annotation.KeepName *;
+}
+-keepnames class * implements android.os.Parcelable {
+    public static final ** CREATOR;
+}
 ```
