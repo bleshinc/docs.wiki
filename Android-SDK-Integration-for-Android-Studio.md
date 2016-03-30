@@ -19,7 +19,7 @@ Modify build.gradle of your application as shown below;
 ```
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
-    compile project(':Blesh-SDK-2.6.4-release.aar')
+    compile project(':Blesh-SDK-2.6.5-release.aar')
     compile 'com.android.support:appcompat-v7:23.1.1'
     compile 'com.google.code.gson:gson:2.4'
     compile 'com.squareup.okhttp:okhttp:2.4.0'
