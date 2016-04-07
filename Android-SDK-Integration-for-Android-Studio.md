@@ -16,7 +16,7 @@ In Android Studio, go to **File->New->New Module** then select **Import .JAR/.AA
 
 Modify build.gradle of your application as shown below;
 
-```
+```gradle
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
     compile project(':Blesh-SDK-2.6.5-release.aar')
@@ -32,7 +32,7 @@ dependencies {
 
 If you encounter ["okio-1.0.0.jar: Invalid package reference in library; not included in Android: java.nio.file. Referenced from okio.Okio"](https://github.com/square/okhttp/issues/1346) issue add the following option in build.gradle of your application module;
 
-```
+```gradle
 android {
     lintOptions {
         abortOnError false
@@ -54,7 +54,7 @@ We recommend implementing the following function and using it with your provided
 * Please also make sure your registered bundle/package name is correct. (ie:com.my.application)
 * integrationId - some unique id in case you'd prefer to customize your content for your users
 
-```
+```java
 public void startBlesh(String apiUser, String apiKey, String integrationId) {
         startService(new BleshIntent.Builder(apiUser, apiKey, integrationId).optionalKey("M").getIntent(this));
 }
@@ -67,7 +67,7 @@ _Now you can call this function from anywhere within your application context, p
 We will be using local broadcasts as of SDK version 2.6+ to inform your application for the user interactions, once they receive a template via an assigned beacon and interract with it.
 
 Add the broadcast receiver below into an Activity you'd want to receive the broadcasts from Blesh template results.
-```
+```java
 private BroadcastReceiver bleshTemplateResultReceiver = new BroadcastReceiver() {
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -79,7 +79,7 @@ private BroadcastReceiver bleshTemplateResultReceiver = new BroadcastReceiver() 
 };
 ```
 Don't forget to register and unregister the receiver in your Activity's ```onResume``` and ```onPause``` methods.
-```
+```java
 @Override
 public void onPause() {
     LocalBroadcastManager.getInstance(this).unregisterReceiver(bleshTemplateResultReceiver);
@@ -99,7 +99,7 @@ protected void onResume() {
 
 If you are using Proguard, add the following parameters to your Proguard config file(default is 'proguard-android.txt').
 
-```
+```yaml
 ##----Blesh----##
 -keep class com.blesh.sdk.** { *; }
 -keepattribute InnerClasses
