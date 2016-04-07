@@ -4,7 +4,7 @@ Checklist;
 - Cleanup previous declarations(if any) for local broadcasts from Blesh.
 
 Blesh service should be started as usual;
-```
+```java
 public void startBlesh(String apiUser, String apiKey, String phone_number) {
     startService(new BleshIntent.Builder(apiUser, apiKey, phone_number).optionalKey("M").getIntent(this));
 }
@@ -14,7 +14,7 @@ public void startBlesh(String apiUser, String apiKey, String phone_number) {
   
 ### Implement a custom BroadcastReceiver
 
-```
+```java
 public class BleshTemplateResultReceiver extends BroadcastReceiver {
     private static final String TAG = "BleshTemplate";
 
@@ -34,7 +34,7 @@ public class BleshTemplateResultReceiver extends BroadcastReceiver {
 
 Instead of using LocalBroadcastManager, now you should register the above receiver in your ApplicationManifest.xml. This way, BleshTemplateResultReceiver will be triggered even when your host app is not running.
 
-````
+````xml
 <receiver
     android:name=".BleshTemplateResultReceiver"
     android:enabled="true"
