@@ -43,7 +43,7 @@ android {
 
 ### Required Permissions as of Android 6.0
 
-The manifest definitions and permissions we are using, will be automatically merged with your application module's manifest, once you import Blesh SDK into project as shown above. However, one of the dangerous permissions that Blesh service is using to operate properly, ACCESS_COARSE_LOCATION that is, requires you to request for the permission at runtime from your users.
+The manifest definitions and permissions we are using, will be automatically merged with your application module's manifest, once you import Blesh SDK into project as shown above. However, one of the dangerous permissions that Blesh service is using to operate properly, ACCESS_FINE_LOCATION that is, requires you to request for the permission at runtime from your users.
 
 If you are not familiar with how to do that, please refer to our [Blesh Android 6.0 Permissions Guide](https://github.com/bleshinc/docs/wiki/Blesh-Android-6.0-Permissions-Guide) page and see [example application](https://github.com/bleshinc/docs/tree/master/BleshDemo). 
 
