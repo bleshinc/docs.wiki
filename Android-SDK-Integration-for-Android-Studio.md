@@ -1,12 +1,8 @@
-### Important Notice:
-### SDK version and dependency versions below may and will change over time as we release new versions pretty frequently. Please contact us for any inconvenience you are experiencing during SDK integration.
-
 ## Android Studio
 
-#### Importing Blesh Android SDK from JCenter
+#### Importing Blesh Android SDK
 
-For a short duration, we won't be supporting JCenter imports. Please continue with the manual import guide below.
-To do so, you must make sure all the dependencies are added in your build.gradle file, along with the required permissions in your AndroidManifest.xml file of your application module.
+You must make sure all the dependencies are added in your build.gradle file, along with the required permissions in your AndroidManifest.xml file of your application module. Here is the [example application](https://github.com/bleshinc/docs/tree/master/BleshDemo) to see how to integrate the Blesh SDK.
 
 [ ![Download](https://api.bintray.com/packages/bleshinc/blesh/sdk/images/download.svg) ](https://bintray.com/bleshinc/blesh/sdk/_latestVersion)
 
