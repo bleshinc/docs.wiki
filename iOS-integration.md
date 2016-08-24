@@ -1,7 +1,6 @@
 ## Implementation Guide
 
 [Download Blesh iOS SDK](https://www.dropbox.com/s/7ks5znug5ubqcv1/BleshSDK2.6.0.2.zip?dl=0)
-[Download Notification Sound](https://www.dropbox.com/s/uex2pnkhgyid02e/BleshNotification.caf?dl=0)
 
 
 ### Importing Blesh SDK Framework in your Xcode project
@@ -32,7 +31,8 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 **Value:** “Your app requires this permission for serving with the best results”
 
 ## Blesh Notification Sound
-Include BleshNotification.caf in your resources. It will appear as below.
+
+Include [BleshNotification.caf](https://www.dropbox.com/s/uex2pnkhgyid02e/BleshNotification.caf?dl=0) in your resources. It will appear as below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/sound.png)
 
