@@ -6,7 +6,7 @@
 
 Import BleshSDK.framework in your Xcode project. Find the reference image below.
 
-![BleshSDK.framework](https://www.blesh.com/wp-content/uploads/2014/09/1.png)
+![BleshSDK.framework](https://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
 
 ### Other Frameworks
 
@@ -16,7 +16,7 @@ Other required frameworks are below. You need to import those to your project, a
 
 Find the reference image below.
 
-![others](https://www.blesh.com/wp-content/uploads/2014/09/bleshframeworks.png)
+![others](https://www.blesh.com/wp-content/uploads/2016/08/others.png)
 
 ## Configuring Info.plist
 
@@ -32,7 +32,7 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 ## Blesh Notification Sound
 Include BleshNotification.caf in your resources. It will appear as below.
 
-![sound](https://www.blesh.com/wp-content/uploads/2014/09/Ads%C4%B1z-2.png)
+![sound](https://www.blesh.com/wp-content/uploads/2016/08/sound.png)
 
 ## Defining Appdelegate
 
