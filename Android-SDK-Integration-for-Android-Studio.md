@@ -87,7 +87,7 @@ public class BleshHelperService extends Service {
     }
 
     public void startBlesh(String apiUser, String apiKey, String integrationId) {
-        startService(new BleshIntent.Builder(apiUser, apiKey, integrationId).optionalKey("M").getIntent(this));
+        startService(new BleshIntent.Builder(apiUser, apiKey, integrationId).integrationType("M").optionalKey("").getIntent(this));
     }
 
     public void stopBlesh() {
