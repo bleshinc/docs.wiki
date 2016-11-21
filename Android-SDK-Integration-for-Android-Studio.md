@@ -115,6 +115,12 @@ Now you can start BleshHelperService in your launcher activity's onCreate method
  startService(new Intent(this, BleshHelperService.class));
 ```
 
+And stop BleshHelperService in onDestroy method.
+
+```java
+ stopService(new Intent(this, BleshHelperService.class));
+```
+
 ### Receiving Global Broadcasts
 We will be using global broadcasts to inform your application for the user interactions, once they receive a template via an assigned beacon and interact with it. BleshTemplateResultReceiver will always be delivered whether the host application is running or not. 
  
