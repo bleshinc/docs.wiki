@@ -1,3 +1,6 @@
+#This document is depreciated. Please refer to https://github.com/bleshinc/docs-v3
+
+
 ## Implementation Guide
 
 [Download Blesh iOS SDK](https://www.dropbox.com/s/7ks5znug5ubqcv1/BleshSDK2.6.0.2.zip?dl=0)
