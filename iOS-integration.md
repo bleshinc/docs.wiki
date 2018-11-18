@@ -163,7 +163,7 @@ For this step you need to have Bridging Header file, If you don't have it, Creat
 #import <BleshSDK/Blesh.h>
 ```
 
-<img src="gifs/swiftBridgingHeader.gif"/>
+<img src="https://github.com/bleshinc/docs/blob/master/gifs/swiftBridgingHeader.gif"/>
 
 
 </details>
