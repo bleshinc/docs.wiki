@@ -353,7 +353,7 @@ Once you delivered your application's bundle ID to us via email, we will registe
 
 ## 7. Initializing Blesh SDK
 
-This step involves initializing the BleshSDK in your project once the user credentials are received. If you do not have an appKey please sign-in to Blesh CMS Platform. appKey are shown next to application definition in your account. Remaining parameters are optional. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding. Optional Key parameters are supplementary parameters reserved for future reference.
+All parameters are optional. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding. Optional Key parameters are supplementary parameters reserved for future reference.
 
 <details><summary>Swift</summary><br>
 
