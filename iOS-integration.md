@@ -53,9 +53,12 @@ Please note that if your application uses **IDFA**, AdSupport.framework also nee
 https://github.com/bleshcom/BleshSDKPod
 ```
 
-Import BleshSDK.framework in your Xcode project. A sample screen shot is given below.
+Import BleshSDK.framework in your Xcode project. A sample screen shot is given below. 
 
-![](http://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
+![Frameworks](http://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
+![Frameworks with Adsupport](https://github.com/bleshinc/docs/blob/master/src/frameworks.png)
+
+
 
 </details>
 <br>
@@ -75,7 +78,7 @@ For this step you need to have Bridging Header file, If you don't have it, Creat
 #import <BleshSDK/Blesh.h>
 ```
 
-<img src="https://github.com/bleshinc/docs/blob/master/gifs/swiftBridgingHeader.gif"/><br>
+<img src="https://github.com/bleshinc/docs/blob/master/src/swiftBridgingHeader.gif"/><br>
 
 
 </details>
