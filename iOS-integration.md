@@ -116,7 +116,7 @@ Value: “Your app requires this permission for taking screenshot of campaigns�
 
 You can add permissions like above or you can copy & paste the following text to your info.plist file.
 
-<details> <summary> Code </summary> </details><br>
+<details> <summary> Code </summary><br>
 
 In the Project Navigator, right click on "Info.plist", and "Open as" → "Source Code" and paste the following code.
 
