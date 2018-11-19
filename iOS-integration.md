@@ -155,7 +155,7 @@ In the Project Navigator, right click on "Info.plist", and "Open as" → "Source
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.2 Permissions </summary> <br>
 
 
-To provide best UX for your subscribers you need to have some permissions after your application is installed. Per iOS User guides apps can ask for required permissions with their own sentences. These configurations can be tuned under Info.plist folder.
+To provide best UX for your users you need to have some permissions after your application is installed. Per iOS User guides apps can ask for required permissions with their own sentences. These configurations can be tuned under Info.plist folder.
 
 You can, of course, get more privileges, but NSLocationAlwaysUsage permission is required for best iBeacon UX. If, either you don’t get or subscriber does not give this permission, your app does not get notified when the app is in background or not in working state.
 
@@ -235,7 +235,7 @@ Text: “Your app requires this permission for taking screenshot of campaigns”
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.3 Important Notes </summary> <br>
 
-Sometimes, while application is automatically processed, App Store Connect may reject the binary stating missing '**NSBluetoothPeripheralUsageDescription**' key. Although clients will never be presented with this permission since our SDK currently does not use Peripheral API, the following can be added to the info.plist file for convenience.
+Sometimes, while application is automatically processed, App Store Connect may reject the binary stating missing '**NSBluetoothPeripheralUsageDescription**' key. Although users will never be presented with this permission since our SDK currently does not use Peripheral API, the following can be added to the info.plist file for convenience.
 
 ```
 Key: NSBluetoothPeripheralUsageDescription
@@ -401,7 +401,7 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 
 </details>
 
-<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.2.1 Device Token </summary>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.2.1 Device Token </summary><br>
 
 The following method must be implemented on didRegisterForRemoteNotificationsWithDeviceToken for BleshSDK notify about device Token:
 
