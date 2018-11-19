@@ -100,7 +100,9 @@ Please note that if your application publish ads you must enable idfa on appstor
 
 Find the reference image below.
 
-![](http://www.blesh.com/wp-content/uploads/2016/08/others.png)
+![](http://www.blesh.com/wp-content/uploads/2016/08/others.png)<br>
+Below image shows frameworks with Adsupport **Adsupport.framework**
+
 ![alt text](https://github.com/bleshinc/docs/blob/master/src/frameworks.png "Frameworks With Adsupport")
 
 
