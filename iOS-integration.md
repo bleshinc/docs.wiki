@@ -53,11 +53,9 @@ Please note that if your application uses **IDFA**, AdSupport.framework also nee
 https://github.com/bleshcom/BleshSDKPod
 ```
 
-Import BleshSDK.framework in your Xcode project. A sample screen shot is given below. 
+Import BleshSDK.framework in your Xcode project. A sample screen shot is given below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
-
-
 
 </details>
 <br>
@@ -77,7 +75,7 @@ For this step you need to have Bridging Header file, If you don't have it, Creat
 #import <BleshSDK/Blesh.h>
 ```
 
-<img src="https://github.com/bleshinc/docs/blob/master/src/swiftBridgingHeader.gif"/><br>
+<img src="https://github.com/bleshinc/docs/blob/master/gifs/swiftBridgingHeader.gif"/><br>
 
 
 </details>
@@ -100,11 +98,7 @@ Please note that if your application publish ads you must enable idfa on appstor
 
 Find the reference image below.
 
-![](http://www.blesh.com/wp-content/uploads/2016/08/others.png)<br>
-Below image shows frameworks with Adsupport **Adsupport.framework**
-
-![alt text](https://github.com/bleshinc/docs/blob/master/src/frameworks.png "Frameworks With Adsupport")
-
+![](http://www.blesh.com/wp-content/uploads/2016/08/others.png)
 
 </details>
 
@@ -124,19 +118,19 @@ You can, of course, get more privileges, but NSLocationAlwaysUsage permission is
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.1 Location Permission </summary> <br>
 
-Our SDK uses iBeacon protocol which protocol needs location permission. For this reason we need to take that permission.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Our SDK uses iBeacon protocol which protocol needs location permission. For this reason we need to take that permission.
 
 </details>
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.2 Notification Permission </summary> <br>
 
-As you know we send a push notification for campaigns for this reason we need to take notification permission.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; As you know we send a push notification for campaigns for this reason we need to take notification permission.
 
 </details>
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.3 Photo Add Permission </summary> <br>
 
-Our campaigns have a ability to take screenshot for current campaigns when users click to the save this campaign we take a screenshot and save it to gallery. for this reason we need to take photo add permission.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Our campaigns have a ability to take screenshot for current campaigns when users click to the save this campaign we take a screenshot and save it to gallery. for this reason we need to take photo add permission.
 
 </details>
 
@@ -205,7 +199,7 @@ Text: “Your app requires this permission for serving with the best results”
 
 **You can add permissions like above or you can copy & paste the following text to your info.plist file.**
 
-<details> <summary> 4.2.1.1 Code </summary><br>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.2.1.1 Code </summary><br>
 
 In the Project Navigator, right click on "Info.plist", and "Open as" → "Source Code" and paste the following code.
 
@@ -221,7 +215,7 @@ In the Project Navigator, right click on "Info.plist", and "Open as" → "Source
 </details>
 </details>
 
-<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.2.2 Photo Usage Permission </summary> <br>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.2.2 Photo Usage Permission </summary>
 
 #### Photo Library Usage or Add Usage Description
 
@@ -364,7 +358,7 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent noti
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.2 Remote Notifications </summary><br>
 
-If we do agree on sending remote push you must implements this methods. If we do not agree please skip this part.
+If we do agree on sending remote push you must implement this methods. If we do not agree please skip this part.
 
 The following must be implemented for receiving remote notification on below methods:
 
