@@ -47,7 +47,7 @@ BleshSDK uses IDFA only for: “conversion events, estimating the number of uniq
 
 Please note that if your application uses **IDFA**, AdSupport.framework also needs to be imported.
 
-## If your application don't want to collects idfa, please use below command:
+## If your application don't want to collects idfa, please use the below link:
 
 ```
 https://github.com/bleshcom/BleshSDKPod
