@@ -55,8 +55,7 @@ https://github.com/bleshcom/BleshSDKPod
 
 Import BleshSDK.framework in your Xcode project. A sample screen shot is given below. 
 
-![Frameworks](http://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
-![Frameworks with Adsupport](https://github.com/bleshinc/docs/blob/master/src/frameworks.png)
+![](http://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
 
 
 
@@ -102,6 +101,8 @@ Please note that if your application publish ads you must enable idfa on appstor
 Find the reference image below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/others.png)
+![alt text](https://github.com/bleshinc/docs/blob/master/src/frameworks.png "Frameworks With Adsupport")
+
 
 </details>
 
