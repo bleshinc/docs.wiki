@@ -1,16 +1,22 @@
 ## 1. Download BleshSDK
-**Suggested way of integrating BleshSDK is using Cocoapods.**
+
+Suggested way to download and integrate BleshSDK is using Cocoapods.
 
 <details> <summary>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.1 Cocoapods Integration </summary> <br>
 
-Just add the following line into your podfile.
-
-
-#### *If your application publish ads you must enable idfa on appstore connect, please use below command:
+In order to download BleshSDK using Cocoapods, just add the following line into your podfile.
 
 ```
 pod 'BleshSDK', :git => 'https://github.com/bleshcom/BleshSDKPod.git', :branch => 'IDFA'
 ```
+Then, run the following command in your terminal:
+
+```
+pod install
+```
+
+
+#### *If your application publish ads you must enable idfa on appstore connect, please use below command:
 
 The BleshSDK collects the iOS Limit Ad Tracking ("advertisingTrackingEnabled") flag when collecting IDFA. BleshSDK fully complies with Apple requirement: “Check the value of this property before performing any advertising tracking. If the value is NO, use the advertising identifier only for the following purposes: frequency capping, conversion events, estimating the number of unique users, security and fraud detection, and debugging.”
 BleshSDK uses IDFA only for: “conversion events, estimating the number of unique users”.
@@ -22,17 +28,11 @@ Please note that if your application uses **IDFA**, AdSupport.framework also nee
 pod 'BleshSDK', :git => 'https://github.com/bleshcom/BleshSDKPod.git', :branch => 'master'
 ```
 
-Then, run the following command in your terminal:
-
-```
-pod install
-```
-
 **After installing a pod, please make sure to open your project using .xcworkspace extension.
 </details>
 
 
-<details> <summary>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  2.1 Manual Integration </summary> <br>
+<details> <summary>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  1.2 Manual Integration </summary> <br>
 
 You can download BleshSDK.framework from the address below.
 
