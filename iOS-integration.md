@@ -1,8 +1,9 @@
-## 1. Download BleshSDK
+# 1. Download BleshSDK
 
 We suggest you to use Cocoapods to easily download and integrate BleshSDK into your application, as described in section 1.1. However you can manually download and integrate BleshSDK, as described in section 1.2.
 
-<details> <summary>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.1 Cocoapods Integration </summary> <br>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.1 Cocoapods Integration</summary>
+<br>
 
 1. You can add the following line to your podfile.
 
@@ -29,7 +30,7 @@ pod install
 </details>
 
 
-<details> <summary>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  1.2 Manual Integration </summary> <br>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.2 Manual Integration </summary> <br>
 
 1. You can download BleshSDK.framework from the address below.
 
@@ -54,8 +55,7 @@ https://github.com/bleshcom/BleshSDKPod
 
 #### *PLEASE NOTE:
 1. If your application is showing ads, then BleshSDK collects IDFA from the device, in full compliance with the Apple [requirements](https://support.apple.com/en-us/HT205223).
-2. If your application is showing ads, then make sure that you declare it on App Store Connect. Otherwise, your app may be rejected on review.
-
+2. If your application is showing ads, then make sure that you declare that "your app uses IDFA" on App Store Connect. Otherwise, your app may be rejected on review.
 <br><br>
 
 ## 2. Import BleshSDK
@@ -73,11 +73,10 @@ For this step you need to have Bridging Header file, If you don't have it, Creat
 #import <BleshSDK/Blesh.h>
 ```
 
-<img src="https://github.com/bleshinc/docs/blob/master/gifs/swiftBridgingHeader.gif"/><br>
-
-
+<img src="https://github.com/bleshinc/docs/blob/master/src/swiftBridgingHeader.gif"/><br>
 </details>
-<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Objective-C </summary> <br>
+
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Objective-C </summary> <br>
 
 You can import BleshSDK any class on project.
 
@@ -90,21 +89,28 @@ You can import BleshSDK any class on project.
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.2 Other Frameworks </summary> <br>
 
-Accelerate.framework, AudioToolBox.framework, CoreLocation.framework, CoreBluetooth.framework, CoreTelephony.framework, SystemConfiguration.framework and UserNotifications.framework.
+You need to import the following frameworks into your project for a successful integration. Please check your project for the existence of the frameworks and import the missing ones.
 
-Please note that if your application publish ads you must enable idfa on appstore connect and also add AdSupport.framework to your project.
-2. If your application is showing ads, then make sure that you declare it on App Store Connect. Otherwise, your app may be rejected on review.
-3. Please note that if your application uses **IDFA**, AdSupport.framework also needs to be imported.
+* Accelerate.framework
+* AudioToolBox.framework
+* CoreBluetooth.framework
+* CoreGraphics.framework
+* CoreLocation.framework
+* CoreTelephony.framework
+* Photos.framework
+* SystemConfiguration.framework
+* UserNotifications.framework
+* AdSupport.framework (**only if your application shows ads**)
 
-Find the reference image below.
+Please note that if your application is showing ads, then make sure that you declare that "your app uses IDFA" on App Store Connect. Otherwise, your app may be rejected on review.
 
-![](http://www.blesh.com/wp-content/uploads/2016/08/others.png)
+Also, you have to import AdSupport.framework in order to collect IDFA information.
 
 </details>
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.3 Blesh Notification Sound </summary> <br>
 
-Include [BleshNotification.caf](https://www.dropbox.com/s/uex2pnkhgyid02e/BleshNotification.caf?dl=0) in your resources. It will appear as below.
+BleshSDK uses its own special notification sound. For this special sound, you have to download [BleshNotification.caf](https://www.dropbox.com/s/uex2pnkhgyid02e/BleshNotification.caf?dl=0) and include it in your resources. It will appear as below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/sound.png)<br>
 </details>
