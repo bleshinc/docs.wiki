@@ -1,1 +1,0 @@
-# This document is depreciated. Please refer to https://github.com/bleshinc/docs-v3/wiki/Android-SDK-Integration-for-Android-Studio
