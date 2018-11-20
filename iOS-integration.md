@@ -117,34 +117,45 @@ BleshSDK uses its own special notification sound. For this special sound, you ha
 
 ## 3. Permissions
 
-To provide best UX for your users you need to have some permissions after your application is installed. Per iOS User guides apps can ask for required permissions with their own sentences. These configurations can be tuned under Info.plist folder.
-
-You can, of course, get more privileges, but NSLocationAlwaysUsage permission is required for best iBeacon UX. If, either you don’t get or subscriber does not give this permission, your app does not get notified when the app is in background or not in working state.
+In order to provide proper notifications and proper beacon tracking, you need to get some permission from the application user, after your application is installed. Per iOS User guides, applications can ask for required permissions with their own sentences. The permissions can be configured in Info.plist file.
 
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.1 Location Permission </summary> <br>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Our SDK uses iBeacon protocol which protocol needs location permission. For this reason we need to take that permission.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; BleshSDK uses iBeacon protocol which requires location permission by default. BleshSDK needs to detect beacons and geofences even when the app is at background or killed. Therefore you have to ask for "Always usage of location" to your users.
+
+Until iOS 11, when the users give permission for location usage, it was considered as "Always" and applications could use the location when they are killed or at background.
+
+After iOS 11, the rules have changed and users were able to give location usage permission only when the application is in use. As a result, for iOS v11 and later, applications have to ask for two different types of location permissions: WhenInUse or AlwaysAndWhenInUse.
+
+For backward compatibility, your application should include all three descriptors given below for location permission, which are explained in the next section. 
+* <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+* <key>NSLocationWhenInUseUsageDescription</key>
+* <key>NSLocationAlwaysUsageDescription</key>
+
 
 </details>
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.2 Notification Permission </summary> <br>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; As you know we send a push notification for campaigns for this reason we need to take notification permission.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; BleshSDK sends local notifications to your users. Therefore, in order to receive these notifications, users should give "Notification Permission".
 
 </details>
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.3 Photo Add Permission </summary> <br>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Our campaigns have a ability to take screenshot for current campaigns when users click to the save this campaign we take a screenshot and save it to gallery. for this reason we need to take photo add permission.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; BleshSDK is able to take snapshot of a promotion shown on the screen and save it into the Photo Album. Users are asked for Photo Add Permission before accessing the album.
 
 </details>
 
-## 4. Configure Info.plist
+## 4. Configuration
+
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.1 Credentials </summary> <br>
 
-This step needs for initializing the BleshSDK in your project once the user credentials are received. If you do not have an appKey please send a mail to [sdk[at]blesh.com](mailto:sdk@blesh.com) .
+In order to start/initialize BleshSDK in your application, you need to have an appKey provided by Blesh Platform. If you do not have an appKey please send an e-mail to [sdk[at]blesh.com](mailto:sdk@blesh.com) address and we will contact you immediately.
+
+If you already have an appKey, continue to this guide.
 
 In the Project Navigator, right click on "Info.plist", and "Open as" → "Source Code" and paste the following code.
 
@@ -160,53 +171,60 @@ In the Project Navigator, right click on "Info.plist", and "Open as" → "Source
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.2 Permissions </summary> <br>
 
+The need and use of permissions in BleshSDK is described in previous section. You can configure permission settings in Info.plist file. In this section, we will show where and how to apply the configuration for necessary permissions.
 
-To provide best UX for your users you need to have some permissions after your application is installed. Per iOS User guides apps can ask for required permissions with their own sentences. These configurations can be tuned under Info.plist folder.
+Applications have to inform the users about the usage of the required permissions. In this section, we will present you some description samples in order to give you an idea.
 
-You can, of course, get more privileges, but NSLocationAlwaysUsage permission is required for best iBeacon UX. If, either you don’t get or subscriber does not give this permission, your app does not get notified when the app is in background or not in working state.
-
-**Info.plist**
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.2.1 Location Permission </summary> <br>
 
-#### Location Always And When In Use Usage Description
+In the description field of location permission entries, we advice you to encourage your users to allow "Always use my location", in order to have a better performance of the system. In the below subsections, we provide some sample description text. Please check and consider them.
 
-This is location always and when in use usage permission description. You need to give description for this permission if you any doubt about this description please contact us. Also you can use below text.
+Please note that, with IOS version 11, applications must include all of the below 3 descriptors in their Info.plist file for backward compatibility with older OS versions.
 
-Text: “Your app requires this permission for serving with the best results”
+#### Always And When In Use
 
+This descriptor is used for IOS 11 and later. Provides permission for both when in use and when killed.
+
+Sample Text: "This application uses your location in order to inform you about interesting offers nearby. We advice you to choose Always option to get the offers even when you are not using the application!"
+
+You can insert it into your Info.plist file in the following syntax.
 
 ```
 <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 <string><# insert always and when in use usage description text #></string>
 ```
 
-#### Location When In Use UsageDescription
+#### Always
 
-This is location when in use usage permission description. You need to add description for this permission if you any doubt about this description please contact us. Also you can use below text.
+This descriptor is used for IOS 10 and before versions. Provides permission for both when in use and when killed.
 
-Text: “Selecting this option causes a limited experience!”
+Sample Text: "This application uses your location in order to inform you about interesting offers nearby. We advice you to choose Always option to get the offers even when you are not using the application!"
 
-```
-<key>NSLocationWhenInUseUsageDescription</key>
-<string><# insert when in use usage description text #></string>
-```
-
-#### Location Always Usage Description
-
-This is location always usage permission description. You need to add description for this permission if you any doubt about this description please contact us. Also you can use below text.
-
-Text: “Your app requires this permission for serving with the best results”
+You can insert it into your Info.plist file in the following syntax.
 
 ```
     <key>NSLocationAlwaysUsageDescription</key>
     <string><# insert always usage description text #></string>
 ```
 
-**You can add permissions like above or you can copy & paste the following text to your info.plist file.**
+
+#### When In Use
+
+This descriptor is used in all IOS versions. Provides permission for only when the application is in use. We advice you to warn your users about very low performance on receiving nearby offers.
+
+Text: “This application uses your location in order to inform you about interesting offers nearby. Allowing location when in use only may result in poor performance in finding nearby offers!”
+
+You can insert it into your Info.plist file in the following syntax.
+
+```
+<key>NSLocationWhenInUseUsageDescription</key>
+<string><# insert when in use usage description text #></string>
+```
+
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.2.1.1 Code </summary><br>
-
+Here you find an aggregation of lines given above. You can use this block and then replace the text fields.
 In the Project Navigator, right click on "Info.plist", and "Open as" → "Source Code" and paste the following code.
 
 ```
