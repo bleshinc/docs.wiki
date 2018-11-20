@@ -1,64 +1,62 @@
 ## 1. Download BleshSDK
 
-Suggested way to download and integrate BleshSDK is using Cocoapods.
+We suggest you to use Cocoapods to easily download and integrate BleshSDK into your application, as described in section 1.1. However you can manually download and integrate BleshSDK, as described in section 1.2.
 
 <details> <summary>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.1 Cocoapods Integration </summary> <br>
 
-In order to download BleshSDK using Cocoapods, just add the following line into your podfile.
+1. You can add the following line to your podfile.
+
+* If your application is an ad publisher on Blesh Platform, add the following line into your podfile.
 
 ```
 pod 'BleshSDK', :git => 'https://github.com/bleshcom/BleshSDKPod.git', :branch => 'IDFA'
 ```
-Then, run the following command in your terminal:
 
-```
-pod install
-```
-
-
-#### *If your application publish ads you must enable idfa on appstore connect, please use below command:
-
-The BleshSDK collects the iOS Limit Ad Tracking ("advertisingTrackingEnabled") flag when collecting IDFA. BleshSDK fully complies with Apple requirement: “Check the value of this property before performing any advertising tracking. If the value is NO, use the advertising identifier only for the following purposes: frequency capping, conversion events, estimating the number of unique users, security and fraud detection, and debugging.”
-BleshSDK uses IDFA only for: “conversion events, estimating the number of unique users”.
-Please note that if your application uses **IDFA**, AdSupport.framework also needs to be imported.
-
-## If your application don't want to collects idfa, please use below command:
+* If your application is **NOT** an ad publisher on Blesh Platform, add the following line into your podfile.
 
 ```
 pod 'BleshSDK', :git => 'https://github.com/bleshcom/BleshSDKPod.git', :branch => 'master'
 ```
 
-**After installing a pod, please make sure to open your project using .xcworkspace extension.
+2. Then, run the following command in your terminal:
+
+```
+pod install
+```
+
+3. After installing a pod, please make sure to open your project using .xcworkspace extension.
+<br><br>
 </details>
 
 
 <details> <summary>  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  1.2 Manual Integration </summary> <br>
 
-You can download BleshSDK.framework from the address below.
+1. You can download BleshSDK.framework from the address below.
 
-#### *If your application publish ads you must enable idfa on appstore connect, please use below command:
+*  If your application is an ad publisher on Blesh Platform, please use below link:
 
 ```
 https://github.com/bleshcom/BleshSDKPod/tree/IDFA
 ```
-
-The BleshSDK collects the iOS Limit Ad Tracking ("advertisingTrackingEnabled") flag when collecting IDFA. BleshSDK fully complies with Apple requirement: “Check the value of this property before performing any advertising tracking. If the value is NO, use the advertising identifier only for the following purposes: frequency capping, conversion events, estimating the number of unique users, security and fraud detection, and debugging.”
-BleshSDK uses IDFA only for: “conversion events, estimating the number of unique users”.
-
-Please note that if your application uses **IDFA**, AdSupport.framework also needs to be imported.
-
-## If your application don't want to collects idfa, please use the below link:
+*  If your application is **NOT** an ad publisher on Blesh Platform, please use the below link:
 
 ```
 https://github.com/bleshcom/BleshSDKPod
 ```
 
-Import BleshSDK.framework in your Xcode project. A sample screen shot is given below.
+2. Import BleshSDK.framework in your Xcode project. A sample screen shot is given below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
 
 </details>
 <br>
+
+
+#### *PLEASE NOTE:
+1. If your application is showing ads, then BleshSDK collects IDFA from the device, in full compliance with the Apple [requirements](https://support.apple.com/en-us/HT205223).
+2. If your application is showing ads, then make sure that you declare it on App Store Connect. Otherwise, your app may be rejected on review.
+
+<br><br>
 
 ## 2. Import BleshSDK
 
@@ -95,6 +93,8 @@ You can import BleshSDK any class on project.
 Accelerate.framework, AudioToolBox.framework, CoreLocation.framework, CoreBluetooth.framework, CoreTelephony.framework, SystemConfiguration.framework and UserNotifications.framework.
 
 Please note that if your application publish ads you must enable idfa on appstore connect and also add AdSupport.framework to your project.
+2. If your application is showing ads, then make sure that you declare it on App Store Connect. Otherwise, your app may be rejected on review.
+3. Please note that if your application uses **IDFA**, AdSupport.framework also needs to be imported.
 
 Find the reference image below.
 
