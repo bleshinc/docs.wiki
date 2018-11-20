@@ -1,4 +1,4 @@
-# 1. Download BleshSDK
+## 1. Download BleshSDK
 
 We suggest you to use Cocoapods to easily download and integrate BleshSDK into your application, as described in section 1.1. However you can manually download and integrate BleshSDK, as described in section 1.2.
 
