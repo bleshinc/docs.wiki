@@ -34,18 +34,18 @@ pod install
 
 1. You can download BleshSDK.framework from the address below.
 
-*  If your application is an ad publisher on Blesh Platform, please use below link:
+*  If your application is an ad publisher on Blesh Platform, please use the link below:
 
 ```
 https://github.com/bleshcom/BleshSDKPod/tree/IDFA
 ```
-*  If your application is **NOT** an ad publisher on Blesh Platform, please use the below link:
+*  If your application is **NOT** an ad publisher on Blesh Platform, please use the link below:
 
 ```
 https://github.com/bleshcom/BleshSDKPod
 ```
 
-2. Import BleshSDK.framework in your Xcode project. A sample screen shot is given below.
+2. Import BleshSDK.framework in your Xcode project. A sample screenshot is given below.
 
 ![](http://www.blesh.com/wp-content/uploads/2016/08/BleshSDKframework.png)
 
@@ -60,7 +60,7 @@ https://github.com/bleshcom/BleshSDKPod
 
 ## 2. Import BleshSDK
 
-For using BleshSDK on your project you must import BleshSDK your project and **also yo need to import those required frameworks to your project, as well.**
+For using BleshSDK on your project, you must import BleshSDK to your project and **also need to import those required frameworks to your project, as well.**
 
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.1 Import BleshSDK </summary>
@@ -243,7 +243,7 @@ In the Project Navigator, right click on "Info.plist", and "Open as" → "Source
 
 #### Photo Library Usage or Add Usage Description
 
-This is photo usage or add usage permission description. We take screenshot on campaigns when user select the save this campaign. For this reason you need to add description for this permission if you any doubt about this description please contact us. Also you can use below text.
+This is photo usage or add usage permission description. We take screenshot on campaigns when user select the save this campaign. For this reason you need to add description for this permission. If you have any doubt about this description please contact us. Also you can use text below.
 
 Text: “Your app requires this permission for taking screenshot of campaigns”
 
@@ -277,13 +277,13 @@ Please also note that BleshSDK **does not require** any **Background Mode** unde
 
 In order to continue to receive notifications even when the app is **killed/not running in the background**, invoking Blesh initialisation method should not require the application to be in the foreground. Please note that best practice is initialising Blesh under **applicationDidFinishLaunchingWithOptions** in the app delegate.
 
-Integration id and optional key are optional. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding. Optional Key parameters are supplementary parameters reserved for future reference.
+IntegrationId and OptionalKey values are optional. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding. Optional Key parameters are supplementary parameters reserved for future reference.
 
 <details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Swift</summary><br>
 
 ```swift
 // with Integration Id and Optional Key
-Blesh.sharedInstance().integrationId("BleshIntegrationId").optionalKey("BleshOptinalKey").initBlesh()
+Blesh.sharedInstance().integrationId("BleshIntegrationId").optionalKey("BleshOptionalKey").initBlesh()
 ```
 
 ```swift
@@ -302,7 +302,7 @@ Blesh.sharedInstance().initBlesh()
 
 ```objc
 // with Integration Id and Optional Key
-[[[[Blesh sharedInstance] integrationId: @"BleshIntegrationId"] optionalKey: @"BleshOptinalKey"] initBlesh];
+[[[[Blesh sharedInstance] integrationId: @"BleshIntegrationId"] optionalKey: @"BleshOptionalKey"] initBlesh];
 ```
 
 ```objc
@@ -382,9 +382,9 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent noti
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.2 Remote Notifications </summary><br>
 
-If we do agree on sending remote push you must implement this methods. If we do not agree please skip this part.
+If we have agreed on sending remote push notifications, you must implement these methods. If we did not talk about this issue yet, please skip this part.
 
-The following must be implemented for receiving remote notification on below methods:
+The following must be implemented for receiving remote notification on methods below:
 
 ```objc
 application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo;
@@ -427,7 +427,7 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.2.1 Device Token </summary><br>
 
-The following method must be implemented on didRegisterForRemoteNotificationsWithDeviceToken for BleshSDK notify about device Token:
+The following method must be implemented on didRegisterForRemoteNotificationsWithDeviceToken for BleshSDK to notify about device token:
 
 ```objc
 - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken
@@ -525,7 +525,7 @@ func application(_ application: UIApplication, handleActionWithIdentifier identi
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.3 User Interactions </summary> <br>
 
-Blesh SDK gives the information that customer clicked on the notification. Once the user receives the push notification and opens it; BleshSDK informs your app that the user has interacted with your content. In order to receive this information, implement the code block below to your app inside any called function.
+BleshSDK provides the information that customer clicked on the notification. Once the user receives the push notification and opens it; BleshSDK informs your app that the user has interacted with your content. In order to receive this information, implement the code block below to your app inside any called function.
 
 <details><summary> Swift </summary><br>
 
