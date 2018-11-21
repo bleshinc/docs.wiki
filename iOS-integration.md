@@ -54,8 +54,8 @@ https://github.com/bleshcom/BleshSDKPod
 
 
 #### *PLEASE NOTE:
-1. If your application is showing ads, then BleshSDK collects IDFA from the device, in full compliance with the Apple [requirements](https://support.apple.com/en-us/HT205223).
-2. If your application is showing ads, then make sure that you declare that "your app uses IDFA" on App Store Connect. Otherwise, your app may be rejected on review.
+1. If your application is an ad publisher on Blesh Platform, then BleshSDK collects IDFA from the device, in full compliance with the Apple [requirements](https://support.apple.com/en-us/HT205223).
+2. If your application is an ad publisher on Blesh Platform, then make sure that you declare that "your app uses IDFA" on App Store Connect. Otherwise, your app may be rejected on review.
 <br><br>
 
 ## 2. Import BleshSDK
@@ -100,11 +100,10 @@ You need to import the following frameworks into your project for a successful i
 * Photos.framework
 * SystemConfiguration.framework
 * UserNotifications.framework
-* AdSupport.framework (**only if your application shows ads**)
+* AdSupport.framework (**only if your application is an ad publisher on Blesh Platform**)
 
-Please note that if your application is showing ads, then make sure that you declare that "your app uses IDFA" on App Store Connect. Otherwise, your app may be rejected on review.
+Please note that if your application is an ad publisher on Blesh Platform, then make sure that you declare that "your app uses IDFA" on App Store Connect. Otherwise, your app may be rejected on review.
 
-Also, you have to import AdSupport.framework in order to collect IDFA information.
 
 </details>
 
@@ -243,9 +242,9 @@ In the Project Navigator, right click on "Info.plist", and "Open as" → "Source
 
 #### Photo Library Usage or Add Usage Description
 
-This is photo usage or add usage permission description. We take screenshot on campaigns when user select the save this campaign. For this reason you need to add description for this permission. If you have any doubt about this description please contact us. Also you can use text below.
+In some kind of campaigns, users are required to save the screenshot image to their photo library in order to redeem it later (e.g. promotion code campaigns). BleshSDK enables this operation with a screenshot button on the campaign images. Therefore, the app must have Photo Library Usage and Add Usage permission to save the screenshot image. Thus, you need to add description for this permission. If you have any doubt about this description please contact us. Also you can use text below.
 
-Text: “Your app requires this permission for taking screenshot of campaigns”
+Text: “This application requires this permission for saving screenshots of campaign images to your Photo Library”
 
 ```
     <key>NSPhotoLibraryUsageDescription</key>
