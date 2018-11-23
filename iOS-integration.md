@@ -10,7 +10,7 @@ We suggest you to use Cocoapods to easily download and integrate BleshSDK into y
 * If your application is an ad publisher on Blesh Platform, add the following line into your podfile.
 
 ```
-pod 'BleshSDK', :git => 'https://github.com/bleshcom/BleshSDKPod.git', :branch => 'IDFA'
+pod 'BleshSDK', :git => 'https://github.com/bleshcom/BleshSDKPod.git', :branch => 'ads'
 ```
 
 * If your application is **NOT** an ad publisher on Blesh Platform, add the following line into your podfile.
