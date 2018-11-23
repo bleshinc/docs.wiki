@@ -37,7 +37,7 @@ pod install
 *  If your application is an ad publisher on Blesh Platform, please use the link below:
 
 ```
-https://github.com/bleshcom/BleshSDKPod/tree/IDFA
+https://github.com/bleshcom/BleshSDKPod/tree/ads
 ```
 *  If your application is **NOT** an ad publisher on Blesh Platform, please use the link below:
 
