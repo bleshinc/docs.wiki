@@ -331,8 +331,14 @@ The following must be implemented on below methods:
 
 func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void)
 
-func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void)
+```
 
+And also The following method must be implemented on project for showing notification on foreground.
+
+```swift
+func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.alert,.sound])
+    }
 ```
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Swift </summary> <br>
@@ -340,12 +346,11 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent noti
 ```swift
 @available(iOS 10.0, *)
 func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
-    Blesh.sharedInstance().bleshReceivedUNNotification(response.notification)
+    Blesh.sharedInstance().bleshReceivedUNNotificationResponse(response)
     completionHandler()
 }
 @available(iOS 10.0, *)
 func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-    Blesh.sharedInstance().bleshReceivedUNNotification(notification)
     completionHandler([.alert,.sound])
 }
 ```
@@ -359,16 +364,13 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent noti
 //Called when a notification is delivered when in background or closed
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void (^)())completionHandler{
 
-    [[Blesh sharedInstance] bleshReceivedUNNotification:response.notification];
-
+    [[Blesh sharedInstance] bleshReceivedUNNotificationResponse:response];
     completionHandler();
 
 }
 
 //Called when a notification is delivered to a foreground app.
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler {
-
-    [[Blesh sharedInstance] bleshReceivedUNNotification:notification];
 
     completionHandler(UNNotificationPresentationOptionAlert|UNNotificationPresentationOptionSound);
 }
