@@ -20,6 +20,6 @@ Integration process involves importing Blesh SDK library project into your appli
 
 ## FAQ
 
-Refer to our [related section](https://github.com/bleshinc/docs/wiki/Blesh-SDK-FAQ) for frequently asked questions.
+Refer to our [related section](https://github.com/bleshinc/docs/wiki/FAQ) for frequently asked questions.
 
 Feel free to provide feedback about this documentation and for more information please contact us at support@blesh.com
