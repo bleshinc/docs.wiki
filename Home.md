@@ -1,6 +1,6 @@
 # Blesh SDK
 
-This documentation is targeted for developers who are already in our development program. For more information and business inquiries please visit us at https://www.blesh.com
+This documentation is aimed for developers who are already in our development program. For more information and business inquiries please visit us at https://www.blesh.com
 
 ### Index
 * [Blesh SDK at a glance](#blesh-sdk-at-a-glance)
