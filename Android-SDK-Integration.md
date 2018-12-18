@@ -2,7 +2,7 @@
 Remove all BleshSDK related code from your project and make an integration from scratch.
 
 ### Prerequisites
-BleshSDK's minSdkVersion is 16 and it does not operate below API level 18 (Android 4.3). Also, our targetSdkVersion is 28.
+BleshSDK's minSdkVersion is 16 and it does not operate below API level 18 (Android 4.3). Also, its targetSdkVersion is 28.
 
 ## 1. Add BleshSDK to Your Project
 ### JCenter
@@ -77,7 +77,7 @@ Open your application's AndroidManifest and paste the following code.
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.2 Proguard </summary> <br>
 BleshSDK's proguard rules will be consumed by your app automatically if proguard is enabled for your app.
 
-</details><br>
+</details>
 
 ## 4. Integration Details
 
@@ -180,7 +180,7 @@ class BleshUserInteractionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
 
         if (intent?.action == BleshConstants.BLESH_USER_INTERACTION) {
-            val action = intent.getParcelableExtra<Action>(BleshConstants.BLESH_USER_INTERACTION_ACTION)
+            val action: Action = intent.getParcelableExtra(BleshConstants.BLESH_USER_INTERACTION_ACTION)
 
         }
     }
@@ -213,8 +213,6 @@ Add receiver in your Android Manifest
 ```xml
 ...
 
-   <uses-permission android:name="com.blesh.sdk.USER_INTERACTION" />
-
     <application
         android:name=".MyApplicationClass"
 
@@ -225,7 +223,7 @@ Add receiver in your Android Manifest
             android:name=".BleshUserInteractionReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.blesh.sdk.USER_INTERACTION" />
+                <action android:name="com.blesh.sdk.action.USER_INTERACTION" />
             </intent-filter>
         </receiver>
 ...
