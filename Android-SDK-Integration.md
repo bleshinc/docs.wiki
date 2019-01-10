@@ -14,7 +14,7 @@ apply plugin: 'com.android.application'
 
 dependencies {
     ...
-    implementation '' // TBA
+    implementation 'com.blesh.sdk:sdk:4.0.0'
     ...
 }
 ``` 
@@ -75,7 +75,7 @@ Open your application's AndroidManifest and paste the following code.
 ```
 </details>
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.2 Proguard </summary> <br>
-BleshSDK's proguard rules will be consumed by your app automatically if proguard is enabled for your app.
+BleshSDK's proguard rules will be consumed by your app automatically if you enabled proguard.
 
 </details>
 
@@ -168,7 +168,7 @@ Define your Application Class name in your Android Manifest
 </details><br>
 
 </details>
-<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.2 User Interactions </summary> <br>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.2 User Interactions (Optional)</summary> <br>
 
 BleshSDK provides information about user interaction after user clicked on the notification. Once the user receives notification and opens it; BleshSDK informs your app that the user has interacted with your content. In order to receive this information, implement the BroadcastReceiver class below.
 
@@ -179,12 +179,20 @@ class BleshUserInteractionReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context?, intent: Intent?) {
 
-        if (intent?.action == BleshConstants.BLESH_USER_INTERACTION) {
-            val action: Action = intent.getParcelableExtra(BleshConstants.BLESH_USER_INTERACTION_ACTION)
+        if (intent?.action == "com.blesh.sdk.action.USER_INTERACTION") {
+            val action: Action = intent.getParcelableExtra("com.blesh.sdk.USER_INTERACTION_ACTION")
 
         }
     }
 }
+```
+
+```kotlin
+@Parcelize
+internal data class Action(val feedbackValue: String,
+                           val type: String,
+                           val value: String
+) : Parcelable
 ```
 
 </details>
@@ -196,11 +204,50 @@ public class BleshUserInteractionReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
 
-        if (intent.getAction() != null && intent.getAction().equals(BleshConstants.BLESH_USER_INTERACTION)) {
-            Action action = intent.getParcelableExtra(BleshConstants.BLESH_USER_INTERACTION_ACTION);
+        if (intent.getAction() != null && intent.getAction().equals("com.blesh.sdk.action.USER_INTERACTION")) {
+            Action action = intent.getParcelableExtra("com.blesh.sdk.USER_INTERACTION_ACTION");
 
         }
     }
+}
+```
+
+```java
+public class Action implements Parcelable {
+
+    private String feedbackValue;
+    private String type;
+    private String value;
+
+    private Action(Parcel in) {
+        feedbackValue = in.readString();
+        type = in.readString();
+        value = in.readString();
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(feedbackValue);
+        dest.writeString(type);
+        dest.writeString(value);
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    public static final Creator<Action> CREATOR = new Creator<Action>() {
+        @Override
+        public Action createFromParcel(Parcel in) {
+            return new Action(in);
+        }
+
+        @Override
+        public Action[] newArray(int size) {
+            return new Action[size];
+        }
+    };
 }
 ```
 
@@ -231,5 +278,17 @@ Add receiver in your Android Manifest
 </details>
 </details>
 
-## 5. Share an APK with Blesh
+## 5. Run your App!
+Everyting is alright if you see "_BleshSDK v4.x.x initialized successfully!_" in the logs.
+
+***
+
+BleshSDK uses AndroidX libraries. If you get build error, try to **Migrate to AndroidX** and add the definitions below in your **gradle.properties** file of your project.
+
+```properties
+android.enableJetifier=true
+android.useAndroidX=true
+```
+
+## 6. Share an APK with Blesh
 Once you completed the integration, please share an APK with us. We will check and approve if everything works properly with the integration before you publish your release to the Google Play Store. Thanks!
