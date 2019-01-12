@@ -75,7 +75,7 @@ Open your application's AndroidManifest and paste the following code.
 ```
 </details>
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.2 Proguard </summary> <br>
-BleshSDK's proguard rules will be consumed by your app automatically if you enabled proguard.
+BleshSDK's proguard rules will be consumed by your app automatically if you enable proguard.
 
 </details>
 
@@ -178,23 +178,21 @@ BleshSDK provides information about user interaction after user clicked on the n
 class BleshUserInteractionReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context?, intent: Intent?) {
-
-        if (intent?.action == "com.blesh.sdk.action.USER_INTERACTION") {
-            val action: Action = intent.getParcelableExtra("com.blesh.sdk.USER_INTERACTION_ACTION")
-
+        if (intent?.action == ACTION) {
+            val actionType: String = intent.getStringExtra(ACTION_TYPE)
+            val actionValue: String = intent.getStringExtra(ACTION_VALUE)
+            val actionFeedbackValue: String = intent.getStringExtra(ACTION_FEEDBACK_VALUE)
         }
+    }
+
+    companion object {
+        const val ACTION = "com.blesh.sdk.action.USER_INTERACTION"
+        const val ACTION_TYPE = "com.blesh.sdk.USER_INTERACTION_ACTION_TYPE"
+        const val ACTION_VALUE = "com.blesh.sdk.USER_INTERACTION_ACTION_VALUE"
+        const val ACTION_FEEDBACK_VALUE = "com.blesh.sdk.USER_INTERACTION_ACTION_FEEDBACK_VALUE"
     }
 }
 ```
-
-```kotlin
-@Parcelize
-internal data class Action(val feedbackValue: String,
-                           val type: String,
-                           val value: String
-) : Parcelable
-```
-
 </details>
 <details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Java </summary><br>
 
@@ -203,54 +201,19 @@ public class BleshUserInteractionReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        String ACTION = "com.blesh.sdk.action.USER_INTERACTION";
+        String ACTION_TYPE = "com.blesh.sdk.USER_INTERACTION_ACTION_TYPE";
+        String ACTION_VALUE = "com.blesh.sdk.USER_INTERACTION_ACTION_VALUE";
+        String ACTION_FEEDBACK_VALUE = "com.blesh.sdk.USER_INTERACTION_ACTION_FEEDBACK_VALUE";
 
-        if (intent.getAction() != null && intent.getAction().equals("com.blesh.sdk.action.USER_INTERACTION")) {
-            Action action = intent.getParcelableExtra("com.blesh.sdk.USER_INTERACTION_ACTION");
-
+        if (intent.getAction() != null && intent.getAction().equals(ACTION)) {
+            String actionType = intent.getStringExtra(ACTION_TYPE);
+            String actionValue = intent.getStringExtra(ACTION_VALUE);
+            String actionFeedbackValue = intent.getStringExtra(ACTION_FEEDBACK_VALUE);
         }
     }
 }
 ```
-
-```java
-public class Action implements Parcelable {
-
-    private String feedbackValue;
-    private String type;
-    private String value;
-
-    private Action(Parcel in) {
-        feedbackValue = in.readString();
-        type = in.readString();
-        value = in.readString();
-    }
-
-    @Override
-    public void writeToParcel(Parcel dest, int flags) {
-        dest.writeString(feedbackValue);
-        dest.writeString(type);
-        dest.writeString(value);
-    }
-
-    @Override
-    public int describeContents() {
-        return 0;
-    }
-
-    public static final Creator<Action> CREATOR = new Creator<Action>() {
-        @Override
-        public Action createFromParcel(Parcel in) {
-            return new Action(in);
-        }
-
-        @Override
-        public Action[] newArray(int size) {
-            return new Action[size];
-        }
-    };
-}
-```
-
 </details><br>
 
 Add receiver in your Android Manifest
