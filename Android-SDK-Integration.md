@@ -2,7 +2,9 @@
 Remove all BleshSDK related code from your project and make an integration from scratch.
 
 ### Prerequisites
-BleshSDK's minSdkVersion is 16 and it does not operate below API level 18 (Android 4.3). Also, its targetSdkVersion is 28.
+* BleshSDK minSdkVersion is 16
+* BleshSDK targetSdkVersion is 28
+* BleshSDK does not operate below API level 18 (Android 4.3)
 
 ## 1. Add BleshSDK to Your Project
 ### JCenter
