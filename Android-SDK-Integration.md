@@ -1,11 +1,12 @@
-## Migration from previous versions (3.x.x) of Blesh SDK
-Remove all BleshSDK related code from your project and make an integration from scratch.
-
-### Prerequisites
+# Prerequisites
 * BleshSDK minSdkVersion is 16
 * BleshSDK targetSdkVersion is 28
 * BleshSDK does not operate below API level 18 (Android 4.3)
 
+# Important Notice for BleshSDK v3.x.x Users
+Those developers who had integrated previous versions of BleshSDK (before 4.0.0) should **remove all BleshSDK related code from their project** and make a new integration from scratch.
+
+# Intergation Steps
 ## 1. Add BleshSDK to Your Project
 ### JCenter
 Add dependency to your App's build.gradle
@@ -23,15 +24,15 @@ dependencies {
 
 ## 2. Permissions
 
-In order to operating BleshSDK features properly, you need to get some permissions from the user after your application is installed. 
+In order to make use of BleshSDK features properly, you need to get the following permissions from your users after your application is installed. 
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.1 Location Permission </summary> <br>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; BleshSDK uses Bluetooth Low Energy (BLE) operations which requires location permission by default. BleshSDK needs to detect beacons and geofences even when the app is at background or killed. 
+BleshSDK uses Bluetooth Low Energy (BLE) operations which requires location permission by default. BleshSDK needs to detect beacons and geofences even when the app is at background or killed. 
 
-BleshSDK asks Location Permission itself once when SDK is initialized for the first time. **In case of denial of the permission**, **you have to ask for permission to your users** in order to continue to use BleshSDK.
+BleshSDK asks for Location Permission once when the SDK is initialized for the first time. **In case of denial of the permission**, **you have to ask for permission to your users** in order to continue to use BleshSDK.
 
-**Runtime Location permission** is **required** for the devices that Operating System version is **Android 6.0 (API level 23) and above.**
+**Runtime Location permission** is **required** for the devices with **Android version 6.0 (API level 23) and above.**
 
 </details>
 
@@ -256,4 +257,4 @@ android.useAndroidX=true
 ```
 
 ## 6. Share an APK with Blesh
-Once you completed the integration, please share an APK with us. We will check and approve if everything works properly with the integration before you publish your release to the Google Play Store. Thanks!
+Once you have completed the integration, please share an APK with us. We will check and approve if everything works properly with the integration before you publish your release to the Google Play Store. Thanks!
