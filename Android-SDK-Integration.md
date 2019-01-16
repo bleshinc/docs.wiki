@@ -255,6 +255,7 @@ BleshSDK uses AndroidX libraries. If you get build error, try to **Migrate to An
 android.enableJetifier=true
 android.useAndroidX=true
 ```
+Please refer to [ Migrating to AndroidX](https://developer.android.com/jetpack/androidx/migrate) for more information!
 
 ## 6. Share an APK with Blesh
 Once you have completed the integration, please share an APK with us. We will check and approve if everything works properly with the integration before you publish your release to the Google Play Store. Thanks!
