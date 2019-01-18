@@ -4,7 +4,7 @@
 * BleshSDK does not operate below API level 18 (Android 4.3)
 
 # Important Notice for BleshSDK v3.x.x Users
-Those developers who had integrated previous versions of BleshSDK (before 4.0.0) should **remove all BleshSDK related code from their project** and make a new integration from scratch.
+Those developers who had integrated previous versions of BleshSDK (before 4.x.x) should **remove all BleshSDK related code from their project** and make a new integration from scratch.
 
 # Intergation Steps
 ## 1. Add BleshSDK to Your Project
