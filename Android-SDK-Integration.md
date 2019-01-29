@@ -17,7 +17,7 @@ apply plugin: 'com.android.application'
 
 dependencies {
     ...
-    implementation 'com.blesh.sdk:sdk:4.0.1'
+    implementation 'com.blesh.sdk:sdk:4.0.2'
     ...
 }
 ``` 
@@ -30,10 +30,32 @@ In order to make use of BleshSDK features properly, you need to get the followin
 
 BleshSDK uses Bluetooth Low Energy (BLE) operations which requires location permission by default. BleshSDK needs to detect beacons and geofences even when the app is at background or killed. 
 
-BleshSDK asks for Location Permission once when the SDK is initialized for the first time. **In case of denial of the permission**, **you have to ask for permission to your users** in order to continue to use BleshSDK.
+BleshSDK does NOT ask for location permission. You should ask for it whenever you need and should call BleshSDK method in onRequestPermissionsResult in your Activity as below.
 
-**Runtime Location permission** is **required** for the devices with **Android version 6.0 (API level 23) and above.**
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Kotlin </summary><br>
 
+```kotlin
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        BleshSDK.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+```
+</details>
+
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Java </summary><br>
+
+```java
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        BleshSDK.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    }
+```
+</details>
+<br>
+
+!!! **Runtime Location permission** is **required** for the devices with **Android version 6.0 (API level 23) and above.**
 </details>
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.2 Notification Permission </summary><br>
@@ -86,45 +108,44 @@ BleshSDK's proguard rules will be consumed by your app automatically if you enab
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.1 Initialize </summary> <br>
 
-In order to continue to receive notifications even when the app is **killed/not running in the background**, invoking Blesh initialization method does not require the application to be in the foreground. Blesh initialization method must be called in your application's Application class.
+In order to continue to receive notifications even when the app is **killed/not running in the background**, invoking Blesh initialization method does not require the application to be in the foreground.Firstly, Blesh application context set should be done in your application's Application class and then initialize it where you want to start BleshSDK(e.g MainActivity).
 
 IntegrationId and OptionalKey values are optional. IntegrationId field is for the unique subscriber token. You can give any information which makes the subscriber unique in your application’s understanding. Optional Key parameters are supplementary parameters reserved for future reference.
 
 <details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Kotlin</summary><br>
 
+**Application Class**
 ```kotlin
-...
 class MyApplicationClass : Application() {
 
     override fun onCreate() {
         super.onCreate()
 
-        // with Integration Id and Optional Key
+        //Set application only in Application class!
         BleshSDK.application(this)
-                .integrationId("INTEGRATION_ID")
+    }
+}
+```
+**Activity**
+```kotlin
+class MyActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        //integrationId, optionalKey and pushToken are optional
+        BleshSDK.integrationId("INTEGRATION_ID")
                 .optionalKey("OPTIONAL_KEY")
+                .pushToken("PUSH_TOKEN")
                 .initialize()
     }
 }
-...
 ```
-
-```kotlin
-// with one of them
-        BleshSDK.application(this)
-                .integrationId("INTEGRATION_ID")
-                .initialize()
-```
-
-```kotlin
-// with none of them
-        BleshSDK.application(this).initialize()
-```
-
 </details>
 
 <details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Java</summary><br>
 
+**Application class**
 ```java
 public class MyApplicationClass extends Application {
 
@@ -132,25 +153,28 @@ public class MyApplicationClass extends Application {
     public void onCreate() {
         super.onCreate();
 
-        // with Integration Id and Optional Key
-        BleshSDK.application(this)
-                .integrationId("INTEGRATION_ID")
-                .optionalKey("OPTIONAL_KEY")
-                .initialize();
+        //Set application only in Application class!
+        BleshSDK.application(this);
     }
 }
 ```
 
+**Activity**
 ```java
-// with one of them
-        BleshSDK.application(this)
-                .integrationId("INTEGRATION_ID")
-                .initialize();
-```
+public class MyActivity extends Activity {
 
-```java
-// with none of them
-        BleshSDK.application(this).initialize();
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        //integrationId, optionalKey and pushToken are optional
+        BleshSDK.INSTANCE
+                .integrationId("INTEGRATION_ID")
+                .optionalKey("OPTIONAL_KEY")
+                .pushToken("PUSH_TOKEN")
+                .initialize();
+    }
+}
 ```
 
 </details><br>
