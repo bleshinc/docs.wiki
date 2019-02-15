@@ -17,7 +17,7 @@ apply plugin: 'com.android.application'
 
 dependencies {
     ...
-    implementation 'com.blesh.sdk:sdk:4.0.2'
+    implementation 'com.blesh.sdk:sdk:4.0.3'
     ...
 }
 ``` 
