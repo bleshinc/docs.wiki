@@ -347,7 +347,7 @@ extension ViewController: CLLocationManagerDelegate {
 ```
 
 </details><br>
-
+</details>
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.2 Notification Permission </summary> <br>
 
 
@@ -375,7 +375,7 @@ UNUserNotificationCenter* center = [UNUserNotificationCenter currentNotification
 </details><br>
 
 </details>
-
+</details>
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.3 Notification </summary>
 
 **BleshSDK needs to be notified about incoming notification interactions.**
@@ -585,7 +585,7 @@ func application(_ application: UIApplication, handleActionWithIdentifier identi
 
 BleshSDK provides the information that customer clicked on the notification. Once the user receives the push notification and opens it; BleshSDK informs your app that the user has interacted with your content. In order to receive this information, implement the code block below to your app inside any called function.
 
-<details><summary> Swift </summary><br>
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Swift </summary><br>
 
 ```swift
 Blesh.sharedInstance().didUserInteractWithCampaignView = { actionType, actionValue, actionFeedbackValue in
@@ -594,7 +594,7 @@ Blesh.sharedInstance().didUserInteractWithCampaignView = { actionType, actionVal
 ```
 
 </details>
-<details><summary> Objective-C </summary><br>
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Objective-C </summary><br>
 
 ```objc
 [[Blesh sharedInstance] setDidUserInteractWithCampaignView:^(NSString * actionType, NSString * actionValue, NSString * actionFeedbackValue) {
