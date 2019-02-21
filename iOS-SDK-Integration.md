@@ -319,11 +319,68 @@ Blesh.sharedInstance().initBlesh()
 
 </details>
 
-<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2 Notification </summary>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2 Permissions </summary> <br>
+
+In order to continue to receive notifications BleshSDK needs to be notified about changed permissions. After Sdk 4.0.7 Blesh does not ask permissions, you need to ask location and notication permission. Application side need to ask. 
+
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.1 Location Permission </summary> <br>
+
+
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Swift</summary><br>
+
+```swift
+extension ViewController: CLLocationManagerDelegate {
+    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+        Blesh.sharedInstance().locationManagerDidChange(status)
+    }
+}
+```
+
+</details>
+
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Objective-C</summary><br>
+
+```objc
+- (void)locationManager:(CLLocationManager *)manager didChangeAuthorizationStatus:(CLAuthorizationStatus)status {
+    [Blesh.sharedInstance locationManagerDidChangeAuthorizationStatus: status];
+}  
+```
+
+</details><br>
+
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.2 Notification Permission </summary> <br>
+
+
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Swift</summary><br>
+
+```swift
+UNUserNotificationCenter.current().requestAuthorization(options: [.badge, .alert, .sound]) { (granted, err) in
+        Blesh.sharedInstance().userNotificationStatusChanged()
+}
+```
+
+</details>
+
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Objective-C</summary><br>
+
+```objc
+UNUserNotificationCenter* center = [UNUserNotificationCenter currentNotificationCenter];
+[center requestAuthorizationWithOptions:(UNAuthorizationOptionAlert + UNAuthorizationOptionBadge + UNAuthorizationOptionSound) completionHandler:^(BOOL granted, NSError * _Nullable error) {
+    if (granted) {
+        [Blesh.sharedInstance userNotificationStatusChanged];
+    }
+}];
+```
+
+</details><br>
+
+</details>
+
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.3 Notification </summary>
 
 **BleshSDK needs to be notified about incoming notification interactions.**
 
-<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.1 Local Notifications </summary><br>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.3.1 Local Notifications </summary><br>
 
 The following must be implemented on below methods:
 
@@ -381,7 +438,7 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent noti
 
 </details>
 
-<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.2 Remote Notifications </summary><br>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.3.2 Remote Notifications </summary><br>
 
 If we have agreed on sending remote push notifications, you must implement these methods. If we did not talk about this issue yet, please skip this part.
 
@@ -426,7 +483,7 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 
 </details>
 
-<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.2.1 Device Token </summary><br>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.3.2.1 Device Token </summary><br>
 
 The following method must be implemented on didRegisterForRemoteNotificationsWithDeviceToken for BleshSDK to notify about device token:
 
@@ -455,7 +512,7 @@ func application(_ application: UIApplication, didRegisterForRemoteNotifications
 </details><br>
 </details>
 
-<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.2.3 Backward Compatibility </summary> <br>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.3.3 Backward Compatibility </summary> <br>
 
 
 The following should also be implemented in Application Delegate.
@@ -524,7 +581,7 @@ func application(_ application: UIApplication, handleActionWithIdentifier identi
 </details>
 </details>
 
-<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.3 User Interactions </summary> <br>
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5.5 User Interactions </summary> <br>
 
 BleshSDK provides the information that customer clicked on the notification. Once the user receives the push notification and opens it; BleshSDK informs your app that the user has interacted with your content. In order to receive this information, implement the code block below to your app inside any called function.
 
