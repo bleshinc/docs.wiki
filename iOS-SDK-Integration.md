@@ -442,6 +442,10 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent noti
 
 If we have agreed on sending remote push notifications, you must implement these methods. If we did not talk about this issue yet, please skip this part.
 
+You must open Background Modes for Remote Notifications on Capabilities.
+![](https://github.com/bleshinc/docs/blob/master/src/remoteNotification.png)
+
+
 The following must be implemented for receiving remote notification on methods below:
 
 ```objc
