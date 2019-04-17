@@ -17,7 +17,7 @@ apply plugin: 'com.android.application'
 
 dependencies {
     ...
-    implementation 'com.blesh.sdk:sdk:4.0.5'
+    implementation 'com.blesh.sdk:sdk:4.1.0'
     ...
 }
 ``` 
@@ -264,6 +264,65 @@ Add receiver in your Android Manifest
             </intent-filter>
         </receiver>
 ...
+```
+</details>
+</details>
+
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.3 Remote Notifications</summary> <br>
+
+**ATTENTION!** 
+If we have agreed on sending remote notifications, you must implement the methods below. If we did not talk about this issue yet, please skip this part.
+
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Kotlin </summary><br>
+
+**FirebaseMessagingService class**
+```kotlin
+
+override fun onMessageReceived(remoteMessage: RemoteMessage?) {
+    //...
+    // Check if message contains a data payload.
+    remoteMessage?.data?.isNotEmpty()?.let {
+        Log.d(TAG, "Message data payload: " + remoteMessage.data)
+
+        BleshSDK.onRemoteMessageDataReceived(remoteMessage.data)
+    }
+    //...
+}
+
+//...
+override fun onNewToken(token: String?) {
+    Log.d(TAG, "Refreshed token: $token")
+
+    token?.let { BleshSDK.pushToken(it) }
+}
+//...
+```
+</details>
+<details><summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Java </summary><br>
+
+**FirebaseMessagingService class**
+```java
+
+@Override
+public void onMessageReceived(RemoteMessage remoteMessage) {
+    //...
+    // Check if message contains a data payload.
+    if (remoteMessage.getData().size() > 0) {
+        Log.d(TAG, "Message data payload: " + remoteMessage.getData());
+
+        BleshSDK.onRemoteMessageDataReceived(remoteMessage.getData());
+    }
+    //...
+}
+
+//...
+@Override
+public void onNewToken(String token) {
+    Log.d(TAG, "Refreshed token: " + token);
+
+    BleshSDK.INSTANCE.pushToken(token);
+}
+//...
 ```
 </details>
 </details>
