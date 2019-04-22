@@ -282,17 +282,23 @@ IntegrationId and OptionalKey values are optional. IntegrationId field is for th
 
 ```swift
 // with Integration Id and Optional Key
-Blesh.sharedInstance().integrationId("BleshIntegrationId").optionalKey("BleshOptionalKey").initBlesh()
+Blesh.sharedInstance().integrationId("BleshIntegrationId").optionalKey("BleshOptionalKey").initBlesh { (<#Bool#>) in
+            <#code#>
+        }
 ```
 
 ```swift
 // with one of them
-Blesh.sharedInstance().integrationId("BleshIntegrationId").initBlesh()
+Blesh.sharedInstance().integrationId("BleshIntegrationId").initBlesh { (<#Bool#>) in
+            <#code#>
+        }
 ```
 
 ```swift
 // none of them
-Blesh.sharedInstance().initBlesh()
+Blesh.sharedInstance().initBlesh { (<#Bool#>) in
+            <#code#>
+        }
 ```
 
 </details>
@@ -301,17 +307,23 @@ Blesh.sharedInstance().initBlesh()
 
 ```objc
 // with Integration Id and Optional Key
-[[[[Blesh sharedInstance] integrationId: @"BleshIntegrationId"] optionalKey: @"BleshOptionalKey"] initBlesh];
+[[[[Blesh sharedInstance] integrationId: @"BleshIntegrationId"] optionalKey: @"BleshOptionalKey"] initBlesh:^(BOOL success) {
+        <#code#>
+    }];
 ```
 
 ```objc
 // with one of them
-[[[Blesh sharedInstance] integrationId: @"BleshIntegrationId"] initBlesh];
+[[[Blesh sharedInstance] integrationId: @"BleshIntegrationId"] initBlesh:^(BOOL success) {
+        <#code#>
+    }];
 ```
 
 ```objc
 // none of them
-[[Blesh sharedInstance] initBlesh];
+[[Blesh sharedInstance] initBlesh:^(BOOL success) {
+        <#code#>
+    }];
 
 ```
 
