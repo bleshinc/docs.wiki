@@ -441,7 +441,7 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent noti
 //Called when a notification is delivered to a foreground app.
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions))completionHandler {
 
-    completionHandler(UNNotificationPresentationOptionAlert|UNNotificationPresentationOptionSound);
+    completionHandler(UNNotificationPresentationOptionAlert + UNNotificationPresentationOptionSound);
 }
 
 ```
