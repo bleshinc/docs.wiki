@@ -331,14 +331,28 @@ public void onNewToken(String token) {
 Everyting is alright if you see "_BleshSDK v4.x.x initialized successfully!_" in the logs.
 
 ***
-
-BleshSDK uses AndroidX libraries. If you get build error, try to **Migrate to AndroidX** and add the definitions below in your **gradle.properties** file of your project.
+**Attention Please!**
+1. BleshSDK uses AndroidX libraries. If you get build error, try to **Migrate to AndroidX** and add the definitions below in your **gradle.properties** file of your project.
 
 ```properties
 android.enableJetifier=true
 android.useAndroidX=true
 ```
 Please refer to [ Migrating to AndroidX](https://developer.android.com/jetpack/androidx/migrate) for more information!
+
+2. Latest Kotlin version causes the following error: 
+> More than one file was found with OS independent path 'META-INF/atomicfu.kotlin_module
+
+The temporary solution is to add the following code in your app's build.gradle file
+
+```groovy
+android {
+    ...   
+    packagingOptions {
+        exclude 'META-INF/*.kotlin_module'
+    }
+}
+```
 
 ## 6. Share an APK with Blesh
 Once you have completed the integration, please share an APK with us. We will check and approve if everything works properly with the integration before you publish your release to the Google Play Store. Thanks!
