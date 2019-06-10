@@ -147,6 +147,12 @@ For backward compatibility, your application should include all three descriptor
 
 </details>
 
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3.4 Bluetooth Usage Permission </summary> <br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BleshSDK uses iBeacon protocol which requires bluetooth permission after iOS 13.
+
+</details>
+
 ## 4. Configuration
 
 
@@ -253,8 +259,25 @@ Text: “This application requires this permission for saving screenshots of cam
     <string><# insert photo add usage description text #></string>
 ```
 
+</details>
+
+<details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.2.3 Bluetooth Usage Permission </summary>
+
+#### Bluetooth Usage Description
+
+This keyword need to implement after iOS 13.
+
+Text: “Your app uses bluetooth to receive notifications from nearby devices.”
+
+```
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string><# insert bluetooth usage description #></string>
+```
+
 </details><br>
 </details>
+</details>
+
 
 <details> <summary> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4.3 Important Notes </summary> <br>
 
